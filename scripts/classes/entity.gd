@@ -12,6 +12,9 @@ var min_cost_ability: int = 1_000_000;
 	set(value):
 		ability_list = value;
 		for ab in ability_list:
+			if(!ab):
+				min_cost_ability = 0;
+				break;
 			if(ab.ability_cost < min_cost_ability):
 				min_cost_ability = ab.ability_cost;
 #@icon()
@@ -27,6 +30,35 @@ var current_health: int = 10:
 			die();
 
 var block: int = 0; #zerowane przy turn_index.set()
+
+#region damage boost
+var damage_multiplier: float = 1.0;
+var boost_rounds_left: int = 0;
+var boost_skip_tick: bool = false;
+
+func apply_damage_boost(multiplier: float, rounds: int) -> void:
+	damage_multiplier = multiplier;
+	boost_rounds_left = rounds;
+	#runda, w której dostał boosta, nie liczy się do "kolejnych rund"
+	boost_skip_tick = true;
+
+func clear_boost() -> void:
+	damage_multiplier = 1.0;
+	boost_rounds_left = 0;
+	boost_skip_tick = false;
+
+#wołane na koniec każdej rundy
+func tick_boost() -> void:
+	if(boost_rounds_left <= 0):
+		return;
+	if(boost_skip_tick):
+		boost_skip_tick = false;
+		return;
+	boost_rounds_left -= 1;
+	if(boost_rounds_left <= 0):
+		clear_boost();
+		BattleMenager.add_battle_log(TranslationServer.translate("MATH_BOOST_END"));
+#endregion
 
 var action_count: int:
 	set(value):

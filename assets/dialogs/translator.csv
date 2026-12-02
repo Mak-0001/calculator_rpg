@@ -12,3 +12,11 @@ END_OF_ROUND,KONIEC RUNDY,END OF ROUND
 STORY_1,Jesteś na ścieżce w systemie","\nna końcu tej ścieżki jest folder.,You're on the path in system.\nAnd at the end of that path is folder.
 STORY_2,W plikach w tym folderze jest wirus.,And in the files of that folder is a virus.
 STORY_3,Jesteś tu by go zniszczyć.\n\nJeśli tego nie zrobisz"," nastapi koniec komputera.,You are here to slay it.\n\nIf you don't"," it will be the end of the computer.
+MATH_BOOST,Kalkulacja,Math boost
+MATH_TITLE,Rozwiąż zadanie!,Solve it!
+MATH_HINT,Odpowiedz szybko - dostaniesz większy bonus!,Answer fast for a bigger bonus!
+MATH_SUBMIT,Sprawdź,Check
+MATH_WRONG,Źle! Próbuj dalej,Wrong! Try again
+MATH_FAIL,Nie zdążyłeś - brak bonusu,Too slow - no bonus
+MATH_BOOST_ON,Obrażenia x{mult} na {rounds} rundy,Damage x{mult} for {rounds} rounds
+MATH_BOOST_END,Bonus do obrażeń minął,Damage bonus ended

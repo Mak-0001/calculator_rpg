@@ -11,6 +11,6 @@ class_name Ability;
 
 func ability_main() -> int:
 	if(ability_script):
-		return ability_script.main(self);
+		return await ability_script.main(self);
 	else:
-		return AbilityScript.main(self);
+		return await AbilityScript.main(self);

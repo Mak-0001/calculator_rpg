@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://bbypbxp67u8ly"]
+
+[ext_resource type="Script" uid="uid://bg6p80306oe5c" path="res://scripts/resources_templates/ability_template.gd" id="1_abil"]
+[ext_resource type="Script" uid="uid://d2hyl6sf00wcm" path="res://resources/abilities/math_boost_script.gd" id="2_math"]
+
+[resource]
+script = ExtResource("1_abil")
+ability_name = "MATH_BOOST"
+extra = Dictionary[String, Variant]({
+"fast_multiplier": 2.0,
+"fast_time": 5.0,
+"multiplier": 1.5,
+"rounds": 3,
+"time_limit": 10.0
+})
+ability_script = ExtResource("2_math")
+metadata/_custom_type_script = "uid://bg6p80306oe5c"

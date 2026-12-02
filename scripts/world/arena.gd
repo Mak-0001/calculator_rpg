@@ -83,13 +83,15 @@ func update_banner() -> void:
 		entit = volunteers[i];
 		
 		var sprite = container.find_child("sprite");
-		var label = container.find_child("label");
-		var actions = container.find_child("actions");
+		var label = container.find_child("HBoxContainer").find_child("label");
+		var actions = container.find_child("HBoxContainer").find_child("actions");
 		
 		sprite.texture = load(entit.icon_path);
 		label.text = "Health:{cur_hp}/{max_hp}".format({"cur_hp": entit.current_health, "max_hp": entit.max_health});
 		if(entit.block > 0):
 			label.text += " Block:" + str(entit.block);
+		if(entit.damage_multiplier != 1.0):
+			label.text += " Dmg x" + str(entit.damage_multiplier) + " (" + str(entit.boost_rounds_left) + ")";
 		actions.text = "{cur_act}/{max_act}".format({"cur_act": entit.action_count, "max_act": entit.max_actions});
 
 func add_log(text: String):

@@ -6,3 +6,5 @@ class_name EnemyFileResource;
 @export var max_health: int = 10;
 @export var max_action: int = 2;
 @export var actions_per_turn: int = 2;
+@export_category("Grass.exe")
+@export var grass_value: int = 10;

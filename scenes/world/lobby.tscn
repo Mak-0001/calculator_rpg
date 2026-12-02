@@ -1,20 +1,330 @@
 [gd_scene format=4 uid="uid://cw75pcaj34p20"]
 
 [ext_resource type="Script" uid="uid://d30mfjqe7xl0p" path="res://scripts/world/room.gd" id="1_mn8lo"]
+[ext_resource type="PackedScene" uid="uid://cpqlgy8erwinu" path="res://scenes/others/grass_gate.tscn" id="2_prsq3"]
 [ext_resource type="Script" uid="uid://bg6p80306oe5c" path="res://scripts/resources_templates/ability_template.gd" id="3_nqtym"]
 [ext_resource type="PackedScene" uid="uid://jadnhxbu1cm0" path="res://scenes/others/gate.tscn" id="3_pwvnl"]
+[ext_resource type="Texture2D" uid="uid://wmeuk6g17l0t" path="res://assets/tilemap/tilemap_v3.png" id="4_ld7m6"]
 [ext_resource type="Resource" uid="uid://dtcrmg5v2faik" path="res://resources/door_keys/lobby_room1.tres" id="5_krpwf"]
 [ext_resource type="PackedScene" uid="uid://crf50tp2ysad3" path="res://scenes/others/home_folder.tscn" id="5_ld7m6"]
-[ext_resource type="TileSet" uid="uid://nvug8ycl5jl1" path="res://resources/tilemap_resources/tileset_v2.tres" id="7_nqtym"]
+[ext_resource type="PackedScene" uid="uid://bdoev6a7tmnkd" path="res://scenes/enemies_scenes/ordinary_grass.tscn" id="9_0qi83"]
 [ext_resource type="Texture2D" uid="uid://dagu0iurn263w" path="res://assets/sprites/extra_sign.png" id="9_ld7m6"]
 [ext_resource type="PackedScene" uid="uid://bi0rt3x27p2a5" path="res://scenes/enemies_scenes/mouse.tscn" id="9_vihsx"]
 [ext_resource type="Script" uid="uid://bwgjdbavbneoe" path="res://scripts/others/extra_sign_lobby.gd" id="10_0qi83"]
 [ext_resource type="PackedScene" uid="uid://bw2jy27jk50n3" path="res://scenes/others/interact_area.tscn" id="11_7v0f8"]
+[ext_resource type="Resource" uid="uid://wru17n5p0xfe" path="res://resources/abilities/block_ability.tres" id="11_ciedf"]
 [ext_resource type="Resource" uid="uid://c0x7jumh14bmt" path="res://resources/abilities/regular_attack_ability.tres" id="11_ld7m6"]
+[ext_resource type="Resource" uid="uid://badxoxq6mdagg" path="res://resources/abilities/run_away_ability.tres" id="12_70hgb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_18ld8"]
 
-[sub_resource type="Resource" id="Resource_ld7m6"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_psa5v"]
+texture = ExtResource("4_ld7m6")
+texture_region_size = Vector2i(32, 32)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrain = 0
+1:2/0/terrains_peering_bit/right_side = 0
+1:2/0/terrains_peering_bit/top_side = 0
+1:2/0/terrains_peering_bit/top_right_corner = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrain = 0
+2:2/0/terrains_peering_bit/right_side = 0
+2:2/0/terrains_peering_bit/left_side = 0
+2:2/0/terrains_peering_bit/top_left_corner = 0
+2:2/0/terrains_peering_bit/top_side = 0
+2:2/0/terrains_peering_bit/top_right_corner = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/terrains_peering_bit/right_side = 0
+2:1/0/terrains_peering_bit/bottom_right_corner = 0
+2:1/0/terrains_peering_bit/bottom_side = 0
+2:1/0/terrains_peering_bit/bottom_left_corner = 0
+2:1/0/terrains_peering_bit/left_side = 0
+2:1/0/terrains_peering_bit/top_left_corner = 0
+2:1/0/terrains_peering_bit/top_side = 0
+2:1/0/terrains_peering_bit/top_right_corner = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/terrains_peering_bit/right_side = 0
+1:1/0/terrains_peering_bit/bottom_right_corner = 0
+1:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0/terrains_peering_bit/top_side = 0
+1:1/0/terrains_peering_bit/top_right_corner = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:0/0 = 0
+0:0/0/terrain_set = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/terrains_peering_bit/right_side = 0
+1:0/0/terrains_peering_bit/bottom_right_corner = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/terrains_peering_bit/right_side = 0
+2:0/0/terrains_peering_bit/bottom_right_corner = 0
+2:0/0/terrains_peering_bit/bottom_side = 0
+2:0/0/terrains_peering_bit/bottom_left_corner = 0
+2:0/0/terrains_peering_bit/left_side = 0
+3:0/0 = 0
+3:0/0/terrain_set = 0
+3:0/0/terrain = 0
+3:0/0/terrains_peering_bit/bottom_side = 0
+3:0/0/terrains_peering_bit/bottom_left_corner = 0
+3:0/0/terrains_peering_bit/left_side = 0
+3:1/0 = 0
+3:1/0/terrain_set = 0
+3:1/0/terrain = 0
+3:1/0/terrains_peering_bit/bottom_side = 0
+3:1/0/terrains_peering_bit/bottom_left_corner = 0
+3:1/0/terrains_peering_bit/left_side = 0
+3:1/0/terrains_peering_bit/top_left_corner = 0
+3:1/0/terrains_peering_bit/top_side = 0
+3:2/0 = 0
+3:2/0/terrain_set = 0
+3:2/0/terrain = 0
+3:2/0/terrains_peering_bit/left_side = 0
+3:2/0/terrains_peering_bit/top_left_corner = 0
+3:2/0/terrains_peering_bit/top_side = 0
+4:2/0 = 0
+4:2/0/terrain_set = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, 16, 16, 0, -16, 0, -16, 16)
+4:2/0/terrains_peering_bit/bottom_right_corner = 2
+4:2/0/terrains_peering_bit/bottom_side = 2
+4:2/0/terrains_peering_bit/bottom_left_corner = 2
+5:2/0 = 0
+5:2/0/terrain_set = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, 16, 16, 0, -16, 0, -16, 16)
+5:2/0/terrains_peering_bit/bottom_right_corner = 2
+5:2/0/terrains_peering_bit/bottom_side = 2
+5:2/0/terrains_peering_bit/bottom_left_corner = 2
+6:2/0 = 0
+6:2/0/terrain_set = 0
+6:2/0/terrain = 2
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+6:2/0/terrains_peering_bit/right_side = 2
+6:2/0/terrains_peering_bit/bottom_right_corner = 2
+6:2/0/terrains_peering_bit/bottom_side = 2
+6:2/0/terrains_peering_bit/bottom_left_corner = 2
+6:2/0/terrains_peering_bit/left_side = 2
+6:2/0/terrains_peering_bit/top_left_corner = 2
+6:2/0/terrains_peering_bit/top_side = 2
+6:2/0/terrains_peering_bit/top_right_corner = 2
+5:1/0 = 0
+5:1/0/terrain_set = 0
+5:1/0/terrain = 0
+5:1/0/terrains_peering_bit/right_side = 0
+5:1/0/terrains_peering_bit/bottom_right_corner = 0
+5:1/0/terrains_peering_bit/bottom_side = 0
+5:1/0/terrains_peering_bit/bottom_left_corner = 0
+5:1/0/terrains_peering_bit/left_side = 0
+5:1/0/terrains_peering_bit/top_side = 0
+5:1/0/terrains_peering_bit/top_right_corner = 0
+4:1/0 = 0
+4:1/0/terrain_set = 0
+4:1/0/terrain = 0
+4:1/0/terrains_peering_bit/right_side = 0
+4:1/0/terrains_peering_bit/bottom_right_corner = 0
+4:1/0/terrains_peering_bit/bottom_side = 0
+4:1/0/terrains_peering_bit/bottom_left_corner = 0
+4:1/0/terrains_peering_bit/left_side = 0
+4:1/0/terrains_peering_bit/top_left_corner = 0
+4:1/0/terrains_peering_bit/top_side = 0
+4:0/0 = 0
+4:0/0/terrain_set = 0
+4:0/0/terrain = 0
+4:0/0/terrains_peering_bit/right_side = 0
+4:0/0/terrains_peering_bit/bottom_side = 0
+4:0/0/terrains_peering_bit/bottom_left_corner = 0
+4:0/0/terrains_peering_bit/left_side = 0
+4:0/0/terrains_peering_bit/top_left_corner = 0
+4:0/0/terrains_peering_bit/top_side = 0
+4:0/0/terrains_peering_bit/top_right_corner = 0
+5:0/0 = 0
+5:0/0/terrain_set = 0
+5:0/0/terrain = 0
+5:0/0/terrains_peering_bit/right_side = 0
+5:0/0/terrains_peering_bit/bottom_right_corner = 0
+5:0/0/terrains_peering_bit/bottom_side = 0
+5:0/0/terrains_peering_bit/left_side = 0
+5:0/0/terrains_peering_bit/top_left_corner = 0
+5:0/0/terrains_peering_bit/top_side = 0
+5:0/0/terrains_peering_bit/top_right_corner = 0
+5:3/0 = 0
+5:3/0/terrain_set = 0
+5:3/0/terrain = 1
+5:3/0/terrains_peering_bit/right_side = 1
+5:3/0/terrains_peering_bit/bottom_right_corner = 1
+5:3/0/terrains_peering_bit/bottom_side = 1
+5:3/0/terrains_peering_bit/left_side = 1
+5:3/0/terrains_peering_bit/top_left_corner = 1
+5:3/0/terrains_peering_bit/top_side = 1
+5:3/0/terrains_peering_bit/top_right_corner = 1
+4:3/0 = 0
+4:3/0/terrain_set = 0
+4:3/0/terrain = 1
+4:3/0/terrains_peering_bit/right_side = 1
+4:3/0/terrains_peering_bit/bottom_side = 1
+4:3/0/terrains_peering_bit/bottom_left_corner = 1
+4:3/0/terrains_peering_bit/left_side = 1
+4:3/0/terrains_peering_bit/top_left_corner = 1
+4:3/0/terrains_peering_bit/top_side = 1
+4:3/0/terrains_peering_bit/top_right_corner = 1
+4:4/0 = 0
+4:4/0/terrain_set = 0
+4:4/0/terrain = 1
+4:4/0/terrains_peering_bit/right_side = 1
+4:4/0/terrains_peering_bit/bottom_right_corner = 1
+4:4/0/terrains_peering_bit/bottom_side = 1
+4:4/0/terrains_peering_bit/bottom_left_corner = 1
+4:4/0/terrains_peering_bit/left_side = 1
+4:4/0/terrains_peering_bit/top_left_corner = 1
+4:4/0/terrains_peering_bit/top_side = 1
+5:4/0 = 0
+5:4/0/terrain_set = 0
+5:4/0/terrain = 1
+5:4/0/terrains_peering_bit/right_side = 1
+5:4/0/terrains_peering_bit/bottom_right_corner = 1
+5:4/0/terrains_peering_bit/bottom_side = 1
+5:4/0/terrains_peering_bit/bottom_left_corner = 1
+5:4/0/terrains_peering_bit/left_side = 1
+5:4/0/terrains_peering_bit/top_side = 1
+5:4/0/terrains_peering_bit/top_right_corner = 1
+6:5/0 = 0
+6:5/0/terrain_set = 0
+6:5/0/terrain = 2
+6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+6:5/0/terrains_peering_bit/right_side = 2
+6:5/0/terrains_peering_bit/bottom_right_corner = 2
+6:5/0/terrains_peering_bit/bottom_side = 2
+6:5/0/terrains_peering_bit/bottom_left_corner = 2
+6:5/0/terrains_peering_bit/left_side = 2
+6:5/0/terrains_peering_bit/top_left_corner = 2
+6:5/0/terrains_peering_bit/top_side = 2
+6:5/0/terrains_peering_bit/top_right_corner = 2
+5:5/0 = 0
+5:5/0/terrain_set = 0
+5:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, 16, 16, 0, -16, 0, -16, 16)
+5:5/0/terrains_peering_bit/bottom_right_corner = 2
+5:5/0/terrains_peering_bit/bottom_side = 2
+5:5/0/terrains_peering_bit/bottom_left_corner = 2
+4:5/0 = 0
+4:5/0/terrain_set = 0
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, 16, 16, 0, -16, 0, -16, 16)
+4:5/0/terrains_peering_bit/bottom_right_corner = 2
+4:5/0/terrains_peering_bit/bottom_side = 2
+4:5/0/terrains_peering_bit/bottom_left_corner = 2
+3:5/0 = 0
+3:5/0/terrain_set = 0
+3:5/0/terrain = 1
+3:5/0/terrains_peering_bit/left_side = 1
+3:5/0/terrains_peering_bit/top_left_corner = 1
+3:5/0/terrains_peering_bit/top_side = 1
+2:5/0 = 0
+2:5/0/terrain_set = 0
+2:5/0/terrain = 1
+2:5/0/terrains_peering_bit/right_side = 1
+2:5/0/terrains_peering_bit/left_side = 1
+2:5/0/terrains_peering_bit/top_left_corner = 1
+2:5/0/terrains_peering_bit/top_side = 1
+2:5/0/terrains_peering_bit/top_right_corner = 1
+1:5/0 = 0
+1:5/0/terrain_set = 0
+1:5/0/terrain = 1
+1:5/0/terrains_peering_bit/right_side = 1
+1:5/0/terrains_peering_bit/top_side = 1
+1:5/0/terrains_peering_bit/top_right_corner = 1
+1:4/0 = 0
+1:4/0/terrain_set = 0
+1:4/0/terrain = 1
+1:4/0/terrains_peering_bit/right_side = 1
+1:4/0/terrains_peering_bit/bottom_right_corner = 1
+1:4/0/terrains_peering_bit/bottom_side = 1
+1:4/0/terrains_peering_bit/top_side = 1
+1:4/0/terrains_peering_bit/top_right_corner = 1
+2:4/0 = 0
+2:4/0/terrain_set = 0
+2:4/0/terrain = 1
+2:4/0/terrains_peering_bit/right_side = 1
+2:4/0/terrains_peering_bit/bottom_right_corner = 1
+2:4/0/terrains_peering_bit/bottom_side = 1
+2:4/0/terrains_peering_bit/bottom_left_corner = 1
+2:4/0/terrains_peering_bit/left_side = 1
+2:4/0/terrains_peering_bit/top_left_corner = 1
+2:4/0/terrains_peering_bit/top_side = 1
+2:4/0/terrains_peering_bit/top_right_corner = 1
+3:4/0 = 0
+3:4/0/terrain_set = 0
+3:4/0/terrain = 1
+3:4/0/terrains_peering_bit/bottom_side = 1
+3:4/0/terrains_peering_bit/bottom_left_corner = 1
+3:4/0/terrains_peering_bit/left_side = 1
+3:4/0/terrains_peering_bit/top_left_corner = 1
+3:4/0/terrains_peering_bit/top_side = 1
+3:3/0 = 0
+3:3/0/terrain_set = 0
+3:3/0/terrain = 1
+3:3/0/terrains_peering_bit/bottom_side = 1
+3:3/0/terrains_peering_bit/bottom_left_corner = 1
+3:3/0/terrains_peering_bit/left_side = 1
+2:3/0 = 0
+2:3/0/terrain_set = 0
+2:3/0/terrain = 1
+2:3/0/terrains_peering_bit/right_side = 1
+2:3/0/terrains_peering_bit/bottom_right_corner = 1
+2:3/0/terrains_peering_bit/bottom_side = 1
+2:3/0/terrains_peering_bit/bottom_left_corner = 1
+2:3/0/terrains_peering_bit/left_side = 1
+1:3/0 = 0
+1:3/0/terrain_set = 0
+1:3/0/terrain = 1
+1:3/0/terrains_peering_bit/right_side = 1
+1:3/0/terrains_peering_bit/bottom_right_corner = 1
+1:3/0/terrains_peering_bit/bottom_side = 1
+0:3/0 = 0
+0:3/0/terrain_set = 0
+0:4/0 = 0
+0:4/0/terrain_set = 0
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:6/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+7:2/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+7:5/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_0qi83"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Smooth_path"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+terrain_set_0/terrain_1/name = "pixelised 1"
+terrain_set_0/terrain_1/color = Color(0.82364744, 0, 0.2680439, 1)
+terrain_set_0/terrain_2/name = "Grasswall"
+terrain_set_0/terrain_2/color = Color(0.46875, 0.5, 0.25, 1)
+sources/1 = SubResource("TileSetAtlasSource_psa5v")
+
+[sub_resource type="Resource" id="Resource_prsq3"]
+resource_local_to_scene = true
+script = ExtResource("3_nqtym")
+ability_name = "Prosty atak"
+min_damage = 2
+max_damage = 4
+metadata/_custom_type_script = "uid://bg6p80306oe5c"
+
+[sub_resource type="Resource" id="Resource_ciedf"]
 resource_local_to_scene = true
 script = ExtResource("3_nqtym")
 ability_name = "Prosty atak"
@@ -27,6 +337,9 @@ size = Vector2(32, 19)
 
 [node name="huhuh" type="Node2D" unique_id=713859746]
 script = ExtResource("1_mn8lo")
+
+[node name="GrassGate" parent="." unique_id=1270481191 instance=ExtResource("2_prsq3")]
+position = Vector2(28.000008, 52.999985)
 
 [node name="gates" type="Node" parent="." unique_id=1666838475]
 
@@ -44,15 +357,19 @@ position = Vector2(-1, 28)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1149125873]
 z_index = -1
-tile_map_data = PackedByteArray("AAACAP7/AQACAAAAAAACAP//AQACAAEAAAADAP//AQADAAEAAAADAP7/AQADAAAAAAACAAAAAQACAAEAAAABAAAAAQACAAEAAAABAP//AQACAAEAAAABAP7/AQACAAAAAAAAAAAAAQACAAEAAAAAAP//AQACAAEAAAAAAP7/AQACAAAAAAD///7/AQACAAAAAAD/////AQACAAEAAAD//wAAAQACAAEAAAD//wEAAQACAAIAAAAAAAEAAQACAAIAAAD+/wEAAQACAAIAAAD9/wEAAQACAAIAAAD8/wEAAQABAAIAAAD8/wAAAQABAAEAAAD8////AQABAAEAAAD8//7/AQABAAAAAAD9//7/AQACAAAAAAD+//7/AQACAAAAAAD+////AQACAAEAAAD9////AQACAAEAAAD9/wAAAQACAAEAAAD+/wAAAQACAAEAAAABAAEAAQACAAIAAAACAAEAAQACAAIAAAADAAEAAQADAAIAAAADAAAAAQADAAEAAAD//wMAAQAGAAUAAAD+/wMAAQAGAAIAAAD+/wIAAQAFAAIAAAD//wIAAQAEAAIAAAD9/wMAAQAGAAUAAAD9/wIAAQAFAAUAAAADAAMAAQAGAAUAAAAEAAIAAQAGAAIAAAADAAIAAQAFAAIAAAAEAAEAAQAGAAUAAAAEAP7/AQAGAAUAAAADAP3/AQAGAAIAAAACAP3/AQAGAAUAAAACAPz/AQAEAAIAAAADAPz/AQAEAAIAAAABAP3/AQAGAAIAAAABAPz/AQAFAAIAAAD+//3/AQAGAAIAAAD9//z/AQAGAAUAAAD9//3/AQAGAAUAAAD+//z/AQAFAAUAAAD8//3/AQAGAAUAAAD8//z/AQAFAAUAAAD7//7/AQAGAAUAAAD7////AQAGAAIAAAD6////AQAGAAUAAAD6//7/AQAEAAIAAAD7/wEAAQAGAAIAAAD7/wAAAQAEAAUAAAD7//3/AQAEAAIAAAAAAP3/AQAFAAIAAAAEAP3/AQAFAAIAAAAEAAAAAQAFAAUAAAAFAAEAAQAFAAIAAAAAAAMAAQAFAAIAAAACAAMAAQAFAAUAAAD8/wMAAQAEAAUAAAA=")
-tile_set = ExtResource("7_nqtym")
+tile_map_data = PackedByteArray("AAACAP7/AQABAAAAAAACAP//AQAFAAEAAAADAP//AQADAAEAAAADAP7/AQADAAAAAAACAAAAAQACAAIAAAABAAAAAQACAAIAAAABAP//AQACAAAAAAABAP7/AQAAAAAAAAAAAAAAAQACAAIAAAAAAP//AQACAAAAAAAAAP7/AQAAAAAAAAD///7/AQAAAAAAAAD/////AQACAAAAAAD//wAAAQACAAIAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAD+/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wAAAQAAAAAAAAD8////AQAAAAAAAAD8//7/AQAAAAAAAAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD+////AQACAAEAAAD9////AQACAAEAAAD9/wAAAQABAAIAAAD+/wAAAQACAAIAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAAAAQADAAIAAAD//wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAD9/wMAAQAAAAAAAAD9/wIAAQAAAAAAAAADAAMAAQAAAAAAAAAEAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAEAAQAAAAAAAAADAP3/AQAAAAAAAAACAP3/AQAAAAAAAAACAPz/AQAAAAAAAAADAPz/AQAAAAAAAAABAP3/AQAAAAAAAAABAPz/AQAAAAAAAAD+//3/AQAAAAAAAAD+//z/AQAAAAAAAAD7//7/AQAAAAAAAAD7////AQAAAAAAAAD6////AQAAAAAAAAD6//7/AQAAAAAAAAD7/wEAAQAAAAAAAAD7/wAAAQAAAAAAAAD7//3/AQAAAAAAAAAAAP3/AQAAAAAAAAAEAP3/AQAAAAAAAAAFAAEAAQAAAAAAAAAAAAMAAQAAAAAAAAACAAMAAQAAAAAAAAD8/wMAAQAAAAAAAAADAAEAAQAAAAAAAAD7/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAAEAAAAAQAAAAAAAAAEAP//AQAAAAAAAAAEAP7/AQAAAAAAAAAEAPz/AQAAAAAAAAAAAPz/AQAAAAAAAAD///3/AQAAAAAAAAD///z/AQAAAAAAAAD9//z/AQAAAAAAAAD8//z/AQAAAAAAAAD7//z/AQAAAAAAAAD8//3/AQAAAAAAAAD9//3/AQAAAAAAAAD6//3/AQAAAAAAAAD6//z/AQAAAAAAAAD6/wAAAQAAAAAAAAD6/wEAAQAAAAAAAAD6/wIAAQAAAAAAAAD6/wMAAQAAAAAAAAD7/wMAAQAAAAAAAAABAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAAAAQAAAAAAAAAFAP//AQAAAAAAAAAFAP7/AQAAAAAAAAAFAP3/AQAAAAAAAAAFAPz/AQAAAAAAAAD6//v/AQAGAAIAAAD7//v/AQAHAAIAAAD8//v/AQAGAAIAAAD9//v/AQAHAAIAAAD+//v/AQAGAAIAAAD///v/AQAHAAIAAAAAAPv/AQAGAAIAAAABAPv/AQAHAAIAAAACAPv/AQAGAAIAAAADAPv/AQAHAAIAAAAEAPv/AQAGAAIAAAAFAPv/AQAHAAIAAAAFAPr/AQAHAAEAAAAEAPr/AQAGAAEAAAADAPr/AQAHAAEAAAACAPr/AQAGAAEAAAABAPr/AQAHAAEAAAAAAPr/AQAGAAEAAAD///r/AQAHAAEAAAD+//r/AQAGAAEAAAD9//r/AQAHAAEAAAD8//r/AQAGAAEAAAD7//r/AQAHAAEAAAD6//r/AQAGAAEAAAD5//v/AQAFAAIAAAAGAPv/AQAFAAIAAAAGAPz/AQAGAAIAAAAGAP3/AQAGAAIAAAAGAP7/AQAGAAIAAAAGAP//AQAGAAIAAAAGAAAAAQAGAAIAAAAGAAEAAQAGAAIAAAAGAAIAAQAGAAIAAAAGAAMAAQAGAAIAAAD5/wEAAQAGAAIAAAD5/wAAAQAGAAIAAAD5////AQAGAAIAAAD5//7/AQAGAAIAAAD5//3/AQAGAAIAAAD5//z/AQAGAAIAAAD5/wQAAQAEAAIAAAD6/wQAAQAFAAIAAAD7/wQAAQAEAAIAAAD8/wQAAQAFAAIAAAD9/wQAAQAEAAIAAAD+/wQAAQAFAAIAAAD//wQAAQAEAAIAAAAAAAQAAQAFAAIAAAABAAQAAQAEAAIAAAACAAQAAQAFAAIAAAADAAQAAQAEAAIAAAAEAAQAAQAFAAIAAAAFAAQAAQAEAAIAAAAGAAQAAQAFAAIAAAD4/wUAAQAAAAIAAAD4/wQAAQAAAAIAAAD4/wMAAQAAAAIAAAD3/wIAAQAAAAIAAAD3/wEAAQAAAAIAAAD3/wAAAQAAAAIAAAD4/wAAAQAAAAIAAAD4/wEAAQAAAAIAAAD4/wIAAQAAAAIAAAD4////AQAAAAIAAAD4//7/AQAAAAIAAAD4//3/AQAAAAIAAAD4//z/AQAAAAIAAAD4//v/AQAAAAIAAAD4//r/AQAAAAIAAAD4//n/AQAAAAIAAAD5//n/AQAAAAIAAAD5//r/AQAAAAIAAAD6//n/AQAAAAIAAAD7//n/AQAAAAIAAAD8//n/AQAAAAIAAAD9//n/AQAAAAIAAAD+//n/AQAAAAIAAAD///n/AQAAAAIAAAAAAPn/AQAAAAIAAAABAPn/AQAAAAIAAAACAPn/AQAAAAIAAAADAPn/AQAAAAIAAAAEAPn/AQAAAAIAAAAFAPn/AQAAAAIAAAAGAPn/AQAAAAIAAAAGAPr/AQAAAAIAAAAHAPn/AQAAAAIAAAAHAPr/AQAAAAIAAAAHAPv/AQAAAAIAAAAHAPz/AQAAAAIAAAAHAP3/AQAAAAIAAAAHAP7/AQAAAAIAAAAHAP//AQAAAAIAAAAHAAAAAQAAAAIAAAAHAAEAAQAAAAIAAAAIAAEAAQAAAAIAAAAIAAIAAQAAAAIAAAAIAAMAAQAAAAIAAAAIAAQAAQAAAAIAAAAIAAUAAQAAAAIAAAAIAAYAAQAAAAIAAAAHAAQAAQAAAAIAAAAHAAMAAQAAAAIAAAAHAAIAAQAAAAIAAAAHAAUAAQAAAAIAAAAHAAYAAQAAAAIAAAAGAAUAAQAAAAIAAAAFAAUAAQAAAAIAAAAEAAUAAQAAAAIAAAADAAUAAQAAAAIAAAACAAUAAQAAAAIAAAABAAUAAQAAAAIAAAAAAAUAAQAAAAIAAAD//wUAAQAAAAIAAAD+/wUAAQAAAAIAAAD9/wUAAQAAAAIAAAD8/wUAAQAAAAIAAAD7/wUAAQAAAAIAAAD6/wUAAQAAAAIAAAD5/wUAAQAAAAIAAAD4/wYAAQAAAAIAAAD5/wYAAQAAAAIAAAD6/wYAAQAAAAIAAAD7/wYAAQAAAAIAAAD8/wYAAQAAAAIAAAD9/wYAAQAAAAIAAAD+/wYAAQAAAAIAAAD//wYAAQAAAAIAAAAAAAYAAQAAAAIAAAABAAYAAQAAAAIAAAACAAYAAQAAAAIAAAADAAYAAQAAAAIAAAAEAAYAAQAAAAIAAAAFAAYAAQAAAAIAAAAGAAYAAQAAAAIAAAD3/wYAAQAAAAIAAAD3/wUAAQAAAAIAAAD2/wUAAQAAAAIAAAD2/wQAAQAAAAIAAAD2/wMAAQAAAAIAAAD2/wIAAQAAAAIAAAD3/wMAAQAAAAIAAAD3/wQAAQAAAAIAAAD2/wYAAQAAAAIAAAD2/wEAAQAAAAIAAAD2/wAAAQAAAAIAAAD2////AQAAAAIAAAD2//7/AQAAAAIAAAD2//3/AQAAAAIAAAD2//z/AQAAAAIAAAD2//v/AQAAAAIAAAD2//r/AQAAAAIAAAD2//n/AQAAAAIAAAD2//j/AQAAAAIAAAD3//j/AQAAAAIAAAD3//n/AQAAAAIAAAD3//r/AQAAAAIAAAD3//v/AQAAAAIAAAD3//z/AQAAAAIAAAD3//3/AQAAAAIAAAD3//7/AQAAAAIAAAD3////AQAAAAIAAAD4//j/AQAAAAIAAAD5//j/AQAAAAIAAAD6//j/AQAAAAIAAAD7//j/AQAAAAIAAAD8//j/AQAAAAIAAAD9//j/AQAAAAIAAAD+//j/AQAAAAIAAAD///j/AQAAAAIAAAAAAPj/AQAAAAIAAAABAPj/AQAAAAIAAAACAPj/AQAAAAIAAAADAPj/AQAAAAIAAAAEAPj/AQAAAAIAAAAFAPj/AQAAAAIAAAAGAPj/AQAAAAIAAAAHAPj/AQAAAAIAAAAIAPj/AQAAAAIAAAAIAPn/AQAAAAIAAAAIAPr/AQAAAAIAAAAIAPv/AQAAAAIAAAAIAPz/AQAAAAIAAAAIAP3/AQAAAAIAAAAIAP7/AQAAAAIAAAAIAP//AQAAAAIAAAAIAAAAAQAAAAIAAAA=")
+tile_set = SubResource("TileSet_0qi83")
 
 [node name="Sprite2D" parent="." unique_id=796376250 instance=ExtResource("5_ld7m6")]
 position = Vector2(-56, -32)
 
 [node name="mouse" parent="." unique_id=117293058 instance=ExtResource("9_vihsx")]
 position = Vector2(-203, 99)
-ability_list = Array[ExtResource("3_nqtym")]([SubResource("Resource_ld7m6"), ExtResource("11_ld7m6")])
+ability_list = Array[ExtResource("3_nqtym")]([SubResource("Resource_prsq3"), ExtResource("11_ld7m6")])
+
+[node name="OrdinaryGrass" parent="." unique_id=1056311574 instance=ExtResource("9_0qi83")]
+position = Vector2(110, 66)
+ability_list = Array[ExtResource("3_nqtym")]([null, null, ExtResource("11_ciedf"), SubResource("Resource_ciedf"), null, ExtResource("12_70hgb")])
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1959073658 node_paths=PackedStringArray("interact_area")]
 position = Vector2(-438, 1)

@@ -3,14 +3,10 @@ extends Node2D;
 const defaultVec: Vector2 = Vector2(-100000,-100000);
 
 var playerNode: PlayerMain = null;
+var curr_level: room = null;
 var pause_screen: CanvasLayer;
 
 var game_running: bool = true;
-
-var grass_overwhelmed: int = 100:
-	set(value):
-		grass_overwhelmed = value;
-		SignalBus.grass_changed.emit();
 
 var available_languages: PackedStringArray = TranslationServer.get_loaded_locales();
 var lang_index: int: 

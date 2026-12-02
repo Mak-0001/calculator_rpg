@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cpqlgy8erwinu"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tgoc1"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(58, 126)
+
+[node name="GrassGate" type="StaticBody2D" unique_id=1263067163]
+scale = Vector2(0.31078774, 0.3186628)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=518137834]
+texture_repeat = 2
+scale = Vector2(0.4765625, 1)
+texture = SubResource("CompressedTexture2D_tgoc1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1767252792]
+shape = SubResource("RectangleShape2D_g4v7s")

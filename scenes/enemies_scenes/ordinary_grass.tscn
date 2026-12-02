@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bdoev6a7tmnkd"]
+
+[ext_resource type="Script" uid="uid://bsc1hl1nhw208" path="res://scripts/enemies_script/cable.gd" id="1_js21r"]
+[ext_resource type="Texture2D" uid="uid://wmeuk6g17l0t" path="res://assets/tilemap/tilemap_v3.png" id="2_5skji"]
+[ext_resource type="Script" uid="uid://dtsw0yp6uycmi" path="res://scripts/resources_templates/enemy_resource_template.gd" id="2_a1krr"]
+[ext_resource type="Script" uid="uid://bg6p80306oe5c" path="res://scripts/resources_templates/ability_template.gd" id="3_mn0y4"]
+[ext_resource type="PackedScene" uid="uid://bw2jy27jk50n3" path="res://scenes/others/interact_area.tscn" id="3_vjt6e"]
+[ext_resource type="Resource" uid="uid://wru17n5p0xfe" path="res://resources/abilities/block_ability.tres" id="4_a1krr"]
+[ext_resource type="Resource" uid="uid://badxoxq6mdagg" path="res://resources/abilities/run_away_ability.tres" id="4_lbcby"]
+[ext_resource type="Resource" uid="uid://cu3ocbusljbjw" path="res://resources/abilities/plain_attack_ability.tres" id="5_mn0y4"]
+
+[sub_resource type="Resource" id="Resource_js21r"]
+script = ExtResource("2_a1krr")
+enemy_name = "Ordinary Grass"
+max_health = 5
+max_action = 1
+actions_per_turn = 1
+grass_value = 5
+metadata/_custom_type_script = "uid://dtsw0yp6uycmi"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yv52f"]
+size = Vector2(31, 33)
+
+[node name="OrdinaryGrass" type="CharacterBody2D" unique_id=1056311574]
+script = ExtResource("1_js21r")
+enemy_res_file = SubResource("Resource_js21r")
+ability_list = Array[ExtResource("3_mn0y4")]([null, null, ExtResource("4_a1krr"), ExtResource("5_mn0y4"), null, ExtResource("4_lbcby")])
+metadata/_custom_type_script = "uid://c168hqsvuodqf"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1823115544]
+texture = ExtResource("2_5skji")
+region_enabled = true
+region_rect = Rect2(160, 64, 32, 32)
+
+[node name="Area" parent="." unique_id=1107595560 instance=ExtResource("3_vjt6e")]
+
+[node name="Label" parent="Area" index="0" unique_id=1580928276]
+text = ">attack"
+
+[node name="CollisionShape2D" parent="Area" index="2" unique_id=151938082]
+shape = SubResource("RectangleShape2D_yv52f")
+debug_color = Color(0.7294407, 0, 0, 0.20784314)
+
+[node name="Timer" type="Timer" parent="." unique_id=926435610]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+
+[editable path="Area"]

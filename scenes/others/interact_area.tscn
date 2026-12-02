@@ -2,11 +2,15 @@
 
 [ext_resource type="Script" uid="uid://c3lb6tk7mw4pa" path="res://scripts/others/interact_area.gd" id="1_vk0wn"]
 
+[sub_resource type="Animation" id="Animation_yyb7q"]
+length = 0.001
+
 [sub_resource type="Animation" id="Animation_vk0wn"]
 resource_name = "confirm_ask"
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yyb7q"]
 _data = {
+&"RESET": SubResource("Animation_yyb7q"),
 &"confirm_ask": SubResource("Animation_vk0wn")
 }
 

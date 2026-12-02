@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://dnyenoqmub5d4"]
 
 [ext_resource type="Script" uid="uid://2w6pkc1g76eb" path="res://scripts/ui/main_menu.gd" id="1_sl1te"]
+[ext_resource type="FontFile" uid="uid://25j1teqwm1jy" path="res://assets/fonts/MS Sans Serif.ttf" id="2_1g8jr"]
 [ext_resource type="Theme" uid="uid://pvdmpqjdnrfe" path="res://resources/ui/pause_menu_btn.tres" id="2_fe2o3"]
+[ext_resource type="StyleBox" uid="uid://c6bsaa1lumeu" path="res://assets/styles/new_style_box_flat4.tres" id="2_x2yvf"]
+[ext_resource type="StyleBox" uid="uid://d2oejvhcs8sru" path="res://assets/styles/new_style_box_flat3.tres" id="5_uhagc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
 bg_color = Color(0, 0, 0, 1)
@@ -9,52 +12,69 @@ bg_color = Color(0, 0, 0, 1)
 [sub_resource type="Theme" id="Theme_g4v7s"]
 Panel/styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wb0q5"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.42352942, 0.42352942, 0.42352942, 1)
+
+[sub_resource type="Theme" id="Theme_q85j6"]
+Button/colors/font_color = Color(0, 0.78655803, 0, 1)
+Button/font_sizes/font_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2yvf"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+border_color = Color(0, 0, 0, 1)
+corner_detail = 1
+shadow_size = 1
+shadow_offset = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8g5eo"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.4236506, 0.42365065, 0.42365053, 1)
+corner_detail = 5
+
+[sub_resource type="Theme" id="Theme_uhagc"]
+default_font = ExtResource("2_1g8jr")
+Button/colors/font_color = Color(0, 0.78655803, 0, 1)
+Button/font_sizes/font_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btxxm"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
+border_color = Color(0, 0, 0, 1)
+shadow_size = 1
+shadow_offset = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7suek"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.42352942, 0.42352942, 0.42352942, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uhagc"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.03137255, 0.30588236, 0.84313726, 1)
+corner_detail = 5
+
 [node name="MainMenu" type="CanvasLayer" unique_id=1741148156]
 process_mode = 3
 script = ExtResource("1_sl1te")
-
-[node name="Label" type="Label" parent="." unique_id=405688498]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -109.0
-offset_right = 20.0
-offset_bottom = -86.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 32
-text = "GAME_TITLE"
-
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1465935109]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -43.0
-offset_top = -20.0
-offset_right = 43.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="btnStart" type="Button" parent="VBoxContainer" unique_id=68409986]
-unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("2_fe2o3")
-text = "PLAY_BTN"
-
-[node name="languages_container" type="OptionButton" parent="VBoxContainer" unique_id=2111561256]
-layout_mode = 2
-theme = ExtResource("2_fe2o3")
-
-[node name="btnQuit" type="Button" parent="VBoxContainer" unique_id=1889964182]
-layout_mode = 2
-theme = ExtResource("2_fe2o3")
-text = "QUIT_GAME"
 
 [node name="Panel" type="Panel" parent="." unique_id=554058309]
 visible = false
@@ -82,5 +102,80 @@ theme_override_colors/font_color = Color(0, 1, 0, 1)
 text = "Cokooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
 vertical_alignment = 1
 
+[node name="Panel2" type="Panel" parent="." unique_id=1382288849]
+light_mask = 2
+visibility_layer = 2
+offset_left = 368.0
+offset_top = 173.0
+offset_right = 788.0
+offset_bottom = 417.0
+theme_override_styles/panel = ExtResource("2_x2yvf")
+
+[node name="Label" type="Label" parent="Panel2" unique_id=405688498]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -92.0
+offset_top = -80.0
+offset_right = 88.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_1g8jr")
+theme_override_font_sizes/font_size = 32
+text = "GAME_TITLE"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel2" unique_id=1465935109]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -28.0
+offset_right = 48.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="btnStart" type="Button" parent="Panel2/VBoxContainer" unique_id=68409986]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_fe2o3")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_1g8jr")
+theme_override_styles/normal = ExtResource("5_uhagc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wb0q5")
+text = "PLAY_BTN"
+
+[node name="languages_container" type="OptionButton" parent="Panel2/VBoxContainer" unique_id=2111561256]
+layout_mode = 2
+theme = SubResource("Theme_q85j6")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_1g8jr")
+theme_override_styles/normal = SubResource("StyleBoxFlat_x2yvf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8g5eo")
+
+[node name="btnQuit" type="Button" parent="Panel2/VBoxContainer" unique_id=1889964182]
+layout_mode = 2
+theme = SubResource("Theme_uhagc")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_btxxm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7suek")
+text = "QUIT_GAME"
+
+[node name="Panel3" type="Panel" parent="Panel2" unique_id=1144265007]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 417.0
+offset_bottom = 24.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uhagc")
+
 [connection signal="ready" from="." to="." method="_on_ready"]
-[connection signal="pressed" from="VBoxContainer/btnStart" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Panel2/VBoxContainer/btnStart" to="." method="_on_button_pressed"]

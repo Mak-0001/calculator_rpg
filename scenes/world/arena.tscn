@@ -2,8 +2,50 @@
 
 [ext_resource type="Script" uid="uid://dsicro41qsiqc" path="res://scripts/world/arena.gd" id="1_ldtp4"]
 [ext_resource type="Script" uid="uid://cem73yjqklbfe" path="res://scripts/others/button_to_lobby.gd" id="1_pbd5s"]
+[ext_resource type="FontFile" uid="uid://25j1teqwm1jy" path="res://assets/fonts/MS Sans Serif.ttf" id="3_43dur"]
 [ext_resource type="Theme" uid="uid://dalo64xy34rwu" path="res://resources/ui/action_label.tres" id="3_cquxp"]
 [ext_resource type="Theme" uid="uid://bgu0q1gbaxja2" path="res://resources/ui/life_label.tres" id="3_uv0gy"]
+[ext_resource type="StyleBox" uid="uid://cycyjespgbsoo" path="res://assets/styles/new_style_box_flat.tres" id="5_d3kjj"]
+[ext_resource type="StyleBox" uid="uid://ggvf15mdpjcm" path="res://assets/styles/new_style_box_flat2.tres" id="7_tjriy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d3kjj"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5921569, 0.5921569, 0.5921569, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uqqhs"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0.8509804, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 12
+
+[sub_resource type="Theme" id="Theme_tjriy"]
+Label/styles/normal = SubResource("StyleBoxFlat_uqqhs")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_udyxg"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.03137255, 0.30588236, 0.84313726, 1)
+draw_center = false
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wy762"]
 bg_color = Color(0, 0, 0, 1)
@@ -23,6 +65,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d3kjj")
 
 [node name="turn_banner" type="Label" parent="Panel" unique_id=961511824]
 unique_name_in_owner = true
@@ -67,6 +110,48 @@ layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
 
+[node name="FrameEnemy" type="Control" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1540712982]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="sprite" type="TextureRect" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FrameEnemy" unique_id=1320951029]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FrameEnemy" unique_id=1435922165]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 43.0
+grow_horizontal = 2
+theme_override_constants/separation = 0
+
+[node name="label" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FrameEnemy/HBoxContainer" unique_id=456399768]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_uv0gy")
+theme_override_fonts/font = ExtResource("3_43dur")
+theme_override_styles/normal = ExtResource("5_d3kjj")
+text = "EnemyState"
+
+[node name="actions" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FrameEnemy/HBoxContainer" unique_id=1834256527]
+layout_mode = 2
+theme = ExtResource("3_cquxp")
+theme_override_fonts/font = ExtResource("3_43dur")
+theme_override_styles/normal = ExtResource("7_tjriy")
+text = "Actions"
+horizontal_alignment = 2
+vertical_alignment = 1
+
 [node name="FramePlayer" type="Control" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1334251951]
 unique_name_in_owner = true
 layout_mode = 2
@@ -85,76 +170,51 @@ size_flags_vertical = 4
 stretch_mode = 5
 flip_h = true
 
-[node name="label" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FramePlayer" unique_id=891729242]
-layout_mode = 0
-offset_left = 79.0
-offset_top = -1.0
-offset_right = 188.0
-offset_bottom = 42.0
-theme = ExtResource("3_uv0gy")
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FramePlayer" unique_id=829964516]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 38.0
+grow_horizontal = 2
+theme_override_constants/separation = 0
+
+[node name="label" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FramePlayer/HBoxContainer" unique_id=891729242]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_tjriy")
+theme_override_fonts/font = ExtResource("3_43dur")
+theme_override_styles/normal = ExtResource("5_d3kjj")
 text = "PlayerState"
 
-[node name="actions" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FramePlayer" unique_id=1684747414]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 34.0
-offset_right = 100.0
-offset_bottom = 77.0
+[node name="actions" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FramePlayer/HBoxContainer" unique_id=1684747414]
+layout_mode = 2
 theme = ExtResource("3_cquxp")
+theme_override_fonts/font = ExtResource("3_43dur")
+theme_override_styles/normal = ExtResource("7_tjriy")
+theme_override_styles/focus = SubResource("StyleBoxFlat_udyxg")
 text = "actions"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="VSeparator" type="VSeparator" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1300494624]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=518865576]
 layout_mode = 2
-theme_override_constants/separation = 32
 
-[node name="FrameEnemy" type="Control" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1540712982]
+[node name="battleTag" type="RichTextLabel" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1233942802]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme = SubResource("Theme_uv0gy")
+theme_override_fonts/normal_font = ExtResource("3_43dur")
+text = "PLACEHOLDER"
+scroll_following = true
+horizontal_alignment = 2
+vertical_alignment = 2
 
-[node name="sprite" type="TextureRect" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FrameEnemy" unique_id=1320951029]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-stretch_mode = 5
-
-[node name="label" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FrameEnemy" unique_id=456399768]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -172.0
-offset_top = -2.0
-offset_right = -59.0
-offset_bottom = 41.0
-grow_horizontal = 0
-theme = ExtResource("3_uv0gy")
-text = "EnemyState"
-
-[node name="actions" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FrameEnemy" unique_id=1834256527]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -75.0
-offset_top = 29.0
-offset_right = 3.0
-offset_bottom = 72.0
-grow_horizontal = 0
-theme = ExtResource("3_cquxp")
-text = "Actions"
-vertical_alignment = 1
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=518865576]
-layout_mode = 2
+[node name="Panel2" type="Panel" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer2/battleTag" unique_id=342293962]
+layout_mode = 0
+offset_right = 543.0
+offset_bottom = 20.0
+theme_override_styles/panel = ExtResource("7_tjriy")
 
 [node name="PlayerOptions" type="GridContainer" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2096489142]
 unique_name_in_owner = true
@@ -162,16 +222,6 @@ custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 6
-
-[node name="battleTag" type="RichTextLabel" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1233942802]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme = SubResource("Theme_uv0gy")
-text = "PLACEHOLDER"
-scroll_following = true
-horizontal_alignment = 2
-vertical_alignment = 2
 
 [connection signal="ready" from="." to="." method="_on_ready"]
 [connection signal="pressed" from="Panel/Button" to="Panel/Button" method="_on_pressed"]

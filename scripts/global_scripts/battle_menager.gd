@@ -58,6 +58,7 @@ func _on_ready() -> void:
 		await get_tree().create_timer(0.2).timeout;
 		for ent in nodes_in_battle:
 			ent.action_count += ent.actions_per_turn;
+			ent.tick_boost();
 		SignalBus.update_battle_info.emit();
 		)
 	SignalBus.update_players_btns.connect(func():
@@ -105,6 +106,7 @@ func start_battle(_enemy: Enemy):
 	nodes_in_battle.append(_enemy);
 	for i in nodes_in_battle:
 		i.action_count = 0;
+		i.clear_boost();
 	turn_of = WHOSE_TURN.PLAYER;
 	turn_index = 0;
 	go_to_battle();
@@ -121,8 +123,14 @@ func arena_ready(arena_node_temp: CanvasLayer):
 
 
 func handle_single_turn(_ability: Callable, target_ind: int):
-	var output = _ability.call();
+	var attacker: Entity = nodes_in_battle[turn_index];
+	#await, bo umiejętność może być asynchroniczna (np. czeka na rozwiązanie zadania)
+	var output = await _ability.call();
 	if(output >= 0):
+		if(is_instance_valid(attacker) and attacker.damage_multiplier != 1.0):
+			var boosted: int = roundi(output * attacker.damage_multiplier);
+			add_battle_log("x" + str(attacker.damage_multiplier) + ": " + str(output) + " -> " + str(boosted));
+			output = boosted;
 		deal_damage_to(target_ind, output);
 	SignalBus.update_battle_info.emit();
 	if(nodes_in_battle[turn_index].action_count == 0 or output == AbilityScript.ability_type.SKIP_TURN):

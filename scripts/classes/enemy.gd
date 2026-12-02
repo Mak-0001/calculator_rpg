@@ -10,7 +10,10 @@ class_name Enemy;
 		current_health = enemy_res_file.max_health
 		actions_per_turn = enemy_res_file.actions_per_turn;
 		max_actions = enemy_res_file.max_action;
+		grass_val = enemy_res_file.grass_value;
 @export var aligment: ALIGMENT;
+
+var grass_val: int;
 
 func start_battle() -> void:
 	SignalBus.battle_to_start.emit(
@@ -20,16 +23,19 @@ func start_battle() -> void:
 func my_turn() -> Callable:
 	if(len(ability_list) <= 0 or action_count < min_cost_ability):
 		return empty_turn;
-	var att_ind: int;
-	while(true):
-		att_ind = randi_range(0, len(ability_list) - 1);
-		if(ability_list[att_ind].ability_cost <= action_count):
+	var att_ind: int = randi_range(0, len(ability_list) - 1);
+	for i in len(ability_list):
+		if(!ability_list[(att_ind + 1) % len(ability_list)]):
+			return empty_turn;
+		if(ability_list[(att_ind + 1) % len(ability_list)].ability_cost <= action_count):
+			att_ind = (att_ind + 1) % len(ability_list);
 			break;
 	action_count -= ability_list[att_ind].ability_cost;
 	return ability_list[att_ind].ability_main;
 
 func die():
 	SignalBus.battle_to_end.emit();
+	GameMenager.curr_level.grass_overwhelmed -= grass_val;
 	BattleMenager.add_battle_log(enemy_res_file.enemy_name + " died");
 	queue_free();
 
