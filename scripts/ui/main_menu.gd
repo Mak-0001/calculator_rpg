@@ -23,6 +23,7 @@ func _on_button_pressed() -> void:
 func _on_ready() -> void:
 	panel.hide();
 	btn_quit.pressed.connect(get_tree().quit);
+	GameMenager.grass_gates = {};
 	for i in GameMenager.available_languages.size():
 		languages_container.add_item(GameMenager.available_languages[i], i);
 	languages_container.selected = GameMenager.lang_index;

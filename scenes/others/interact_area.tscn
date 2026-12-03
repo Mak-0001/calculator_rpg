@@ -21,6 +21,7 @@ script = ExtResource("1_vk0wn")
 
 [node name="Label" type="Label" parent="." unique_id=1580928276]
 visible = false
+z_index = 2
 offset_left = -36.0
 offset_top = -55.0
 offset_right = 34.0
