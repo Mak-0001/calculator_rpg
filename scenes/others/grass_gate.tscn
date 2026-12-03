@@ -1,19 +1,48 @@
 [gd_scene format=3 uid="uid://cpqlgy8erwinu"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tgoc1"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+[ext_resource type="Script" uid="uid://dnlgcif8jwb5r" path="res://scripts/others/grass_gate.gd" id="1_856mm"]
+[ext_resource type="PackedScene" uid="uid://bw2jy27jk50n3" path="res://scenes/others/interact_area.tscn" id="2_421ed"]
+[ext_resource type="Texture2D" uid="uid://bgv0nuobsqv3o" path="res://assets/sprites/calc1.png" id="2_jshsj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(58, 126)
+resource_local_to_scene = true
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70hgb"]
+resource_local_to_scene = true
+size = Vector2(64, 32)
 
 [node name="GrassGate" type="StaticBody2D" unique_id=1263067163]
-scale = Vector2(0.31078774, 0.3186628)
 collision_mask = 0
+script = ExtResource("1_856mm")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=518137834]
+[node name="grass" type="TextureRect" parent="." unique_id=638188774]
+modulate = Color(0, 1, 0, 1)
 texture_repeat = 2
-scale = Vector2(0.4765625, 1)
-texture = SubResource("CompressedTexture2D_tgoc1")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_jshsj")
+stretch_mode = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1767252792]
+[node name="gate" type="CollisionShape2D" parent="." unique_id=1767252792]
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Area" parent="." unique_id=1107595560 instance=ExtResource("2_421ed")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" parent="Area" index="2" unique_id=151938082]
+shape = SubResource("RectangleShape2D_70hgb")
+debug_color = Color(0, 1, 0, 0.53333336)
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+
+[editable path="Area"]

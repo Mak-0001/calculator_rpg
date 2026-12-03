@@ -1,11 +1,12 @@
 extends Enemy
 var player_here:bool = false;
 @onready var area: InteractArea = $Area
-@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var sprite_2d: AnimatedSprite2D = $Sprite2D
 	
 func _on_ready() -> void:
 	connect_interaction(area);
-	connect_icon_texture(sprite_2d.texture);
+	#connect_icon_texture(battle_image);
+	
 func _on_area_player_entered() -> void:
 	player_here = true;
 	set_process(true);

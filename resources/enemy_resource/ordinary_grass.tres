@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyFileResource" format=3 uid="uid://i55p8lp2xtx6"]
+
+[ext_resource type="Texture2D" uid="uid://trfjvsv101ib" path="res://icon.svg" id="1_p5mj6"]
+[ext_resource type="Script" uid="uid://dtsw0yp6uycmi" path="res://scripts/resources_templates/enemy_resource_template.gd" id="2_mtb4b"]
+
+[resource]
+script = ExtResource("2_mtb4b")
+enemy_name = "Ordinary Grass"
+max_health = 5
+max_action = 1
+actions_per_turn = 1
+grass_value = 5
+battle_image = ExtResource("1_p5mj6")
+metadata/_custom_type_script = "uid://dtsw0yp6uycmi"

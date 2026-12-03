@@ -11,6 +11,7 @@ class_name Enemy;
 		actions_per_turn = enemy_res_file.actions_per_turn;
 		max_actions = enemy_res_file.max_action;
 		grass_val = enemy_res_file.grass_value;
+		connect_icon_texture(enemy_res_file.battle_image);
 @export var aligment: ALIGMENT;
 
 var grass_val: int;
@@ -44,6 +45,7 @@ func connect_interaction(area: InteractArea):
 		ALIGMENT.FRIENDLY:
 			pass
 		ALIGMENT.NEUTRAL:
+			area.player_entered.connect(area.interact_label_show);
 			area.interact_now.connect(start_battle);
 		ALIGMENT.AGGRESIVE, ALIGMENT.TOTAL_AGGRESSIVE:
 			area.player_interact.connect(start_battle);

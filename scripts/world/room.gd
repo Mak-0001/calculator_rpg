@@ -9,7 +9,9 @@ var grass_overwhelmed: int = 0:
 	set(value):
 		grass_overwhelmed = value;
 		print(self.name + "::grass_overwhlemed:" + str(grass_overwhelmed));
-		SignalBus.grass_changed.emit();
+		SignalBus.grass_changed.emit(value);
+		
+var grass_gates: Dictionary[String, bool];
 
 func _on_ready() -> void:
 	GameMenager.curr_level = self;
@@ -29,3 +31,7 @@ func _on_ready() -> void:
 		else:
 			print("gate not found");
 			SignalBus.room_changed.emit(Vector2.ZERO, 2);#2 -> DIRECTION.Down
+
+func save_level():
+	for gate_name in grass_gates.keys():
+		GameMenager.grass_gates[gate_name] = grass_gates[gate_name];

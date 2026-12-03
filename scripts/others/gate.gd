@@ -21,6 +21,7 @@ func _on_body_entered(body: Node2D) -> void:
 			interact_area.interact_label_show();
 
 func use_gate() -> void:
+	GameMenager.curr_level.save_level();
 	if(ResourceUID.ensure_path(key_resource.level1) != get_tree().current_scene.scene_file_path):
 		MapMenager.go_to_level(key_resource.level1, key_resource.gate1);
 	else:

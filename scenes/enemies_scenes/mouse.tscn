@@ -3,13 +3,35 @@
 [ext_resource type="Script" uid="uid://bsc1hl1nhw208" path="res://scripts/enemies_script/cable.gd" id="1_o6evq"]
 [ext_resource type="Resource" uid="uid://c60pyddvu58xd" path="res://resources/enemy_resource/mouse.tres" id="2_o6evq"]
 [ext_resource type="Script" uid="uid://bg6p80306oe5c" path="res://scripts/resources_templates/ability_template.gd" id="3_jsrmy"]
-[ext_resource type="Texture2D" uid="uid://ib8cv7ddo3op" path="res://assets/sprites/myszkatrawa.png" id="3_o6evq"]
 [ext_resource type="PackedScene" uid="uid://bw2jy27jk50n3" path="res://scenes/others/interact_area.tscn" id="4_jsrmy"]
 [ext_resource type="Resource" uid="uid://c0x7jumh14bmt" path="res://resources/abilities/regular_attack_ability.tres" id="4_vbnrk"]
 [ext_resource type="Resource" uid="uid://cu3ocbusljbjw" path="res://resources/abilities/plain_attack_ability.tres" id="5_ood65"]
+[ext_resource type="Texture2D" uid="uid://b83mkb8yum5e6" path="res://assets/sprites/wrogowie.png" id="7_vbnrk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ood65"]
+atlas = ExtResource("7_vbnrk")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pi74f"]
+atlas = ExtResource("7_vbnrk")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ood65")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pi74f")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_126ht"]
-size = Vector2(90, 95)
+size = Vector2(32, 32)
 
 [node name="mouse" type="CharacterBody2D" unique_id=117293058]
 script = ExtResource("1_o6evq")
@@ -18,8 +40,11 @@ aligment = -1
 ability_list = Array[ExtResource("3_jsrmy")]([ExtResource("4_vbnrk"), ExtResource("5_ood65")])
 metadata/_custom_type_script = "uid://c168hqsvuodqf"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1303994674]
-texture = ExtResource("3_o6evq")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1151540152]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.73759735
 
 [node name="Area" parent="." unique_id=1107595560 instance=ExtResource("4_jsrmy")]
 
@@ -27,7 +52,6 @@ texture = ExtResource("3_o6evq")
 text = ">attack"
 
 [node name="CollisionShape2D" parent="Area" index="2" unique_id=151938082]
-position = Vector2(7, 7.5)
 shape = SubResource("RectangleShape2D_126ht")
 debug_color = Color(0.7294407, 0, 0, 0.20784314)
 

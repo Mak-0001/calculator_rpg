@@ -20,3 +20,6 @@ MATH_WRONG,Źle! Próbuj dalej,Wrong! Try again
 MATH_FAIL,Nie zdążyłeś - brak bonusu,Too slow - no bonus
 MATH_BOOST_ON,Obrażenia x{mult} na {rounds} rundy,Damage x{mult} for {rounds} rounds
 MATH_BOOST_END,Bonus do obrażeń minął,Damage bonus ended
+INTERACT,>użyj,>interact
+ATTACK,>walcz,>attack
+TO_OPEN,Do otwarcia:,To open:

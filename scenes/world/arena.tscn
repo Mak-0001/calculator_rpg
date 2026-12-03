@@ -168,7 +168,6 @@ offset_bottom = 252.0
 size_flags_horizontal = 3
 size_flags_vertical = 4
 stretch_mode = 5
-flip_h = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/FramePlayer" unique_id=829964516]
 layout_mode = 1

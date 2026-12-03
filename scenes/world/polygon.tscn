@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://xel2tb42lihr"]
+
+[ext_resource type="Script" uid="uid://d30mfjqe7xl0p" path="res://scripts/world/room.gd" id="1_qsdm8"]
+[ext_resource type="TileSet" uid="uid://nvug8ycl5jl1" path="res://resources/tilemap_resources/tileset_v2.tres" id="2_bjln4"]
+[ext_resource type="PackedScene" uid="uid://jadnhxbu1cm0" path="res://scenes/others/gate.tscn" id="3_bjln4"]
+[ext_resource type="Resource" uid="uid://csctbmlkogxfa" path="res://resources/door_keys/room1_polygon.tres" id="4_ffeqr"]
+
+[node name="Polygon" type="Node2D" unique_id=329089960]
+script = ExtResource("1_qsdm8")
+metadata/_custom_type_script = "uid://d30mfjqe7xl0p"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=534904649]
+tile_set = ExtResource("2_bjln4")
+
+[node name="Gate" parent="." unique_id=776249544 instance=ExtResource("3_bjln4")]
+key_resource = ExtResource("4_ffeqr")

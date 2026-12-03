@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="EnemyFileResource" format=3 uid="uid://ddixhgd3blec3"]
 
 [ext_resource type="Script" uid="uid://dtsw0yp6uycmi" path="res://scripts/resources_templates/enemy_resource_template.gd" id="1_31vs0"]
+[ext_resource type="Texture2D" uid="uid://b603xfxt8gnvc" path="res://assets/sprites/wonszusbtrawa.png" id="1_fv4gu"]
 
 [resource]
 script = ExtResource("1_31vs0")
 enemy_name = "cable"
 enemy_title = "ethernet cable"
+battle_image = ExtResource("1_fv4gu")
 metadata/_custom_type_script = "uid://dtsw0yp6uycmi"

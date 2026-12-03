@@ -14,6 +14,8 @@ var lang_index: int:
 		lang_index = value % available_languages.size();
 		TranslationServer.set_locale(available_languages[lang_index]);
 
+var grass_gates: Dictionary[String, bool];
+
 func _on_ready() -> void:
 	lang_index = 0;
 
