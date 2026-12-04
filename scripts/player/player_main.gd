@@ -14,7 +14,7 @@ var can_interact: bool = true;
 
 #region basics
 func _on_ready() -> void:
-	connect_icon_path("res://assets/sprites/calc1.png");
+	connect_icon_path("res://assets/sprites/kalki_battle.png");
 	GameMenager.playerNode = self;
 	SignalBus.room_changed.connect(enter_room);
 	SignalBus.battle_to_start.connect(battle_ready);
