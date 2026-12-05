@@ -8,7 +8,6 @@ var player_to_add = preload("res://scenes/player/player_main.tscn")
 var grass_overwhelmed: int = 0:
 	set(value):
 		grass_overwhelmed = value;
-		print(self.name + "::grass_overwhlemed:" + str(grass_overwhelmed));
 		SignalBus.grass_changed.emit(value);
 		
 var grass_gates: Dictionary[String, bool];

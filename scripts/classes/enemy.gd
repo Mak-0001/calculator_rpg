@@ -49,3 +49,7 @@ func connect_interaction(area: InteractArea):
 			area.interact_now.connect(start_battle);
 		ALIGMENT.AGGRESIVE, ALIGMENT.TOTAL_AGGRESSIVE:
 			area.player_interact.connect(start_battle);
+
+
+func _on_ready() -> void:
+	pass # Replace with function body.

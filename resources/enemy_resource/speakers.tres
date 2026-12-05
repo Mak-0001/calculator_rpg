@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyFileResource" format=3 uid="uid://da01cjepgq0td"]
+
+[ext_resource type="Texture2D" uid="uid://dxcfwiu4x8vpa" path="res://assets/sprites/glosnik_grass.png" id="1_3ok10"]
+[ext_resource type="Script" uid="uid://dtsw0yp6uycmi" path="res://scripts/resources_templates/enemy_resource_template.gd" id="2_e1n0v"]
+
+[resource]
+script = ExtResource("2_e1n0v")
+enemy_name = "Speakers"
+max_health = 20
+max_action = 4
+actions_per_turn = 4
+grass_value = 20
+battle_image = ExtResource("1_3ok10")
+metadata/_custom_type_script = "uid://dtsw0yp6uycmi"

@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://c44lysajjksqc"]
+
+[ext_resource type="Script" uid="uid://bsc1hl1nhw208" path="res://scripts/enemies_script/cable.gd" id="1_vpr01"]
+[ext_resource type="Resource" uid="uid://da01cjepgq0td" path="res://resources/enemy_resource/speakers.tres" id="2_vpr01"]
+[ext_resource type="Texture2D" uid="uid://b83mkb8yum5e6" path="res://assets/sprites/wrogowie.png" id="2_wwqor"]
+[ext_resource type="PackedScene" uid="uid://bw2jy27jk50n3" path="res://scenes/others/interact_area.tscn" id="3_0s4qu"]
+[ext_resource type="Script" uid="uid://bg6p80306oe5c" path="res://scripts/resources_templates/ability_template.gd" id="4_w6hg8"]
+[ext_resource type="Resource" uid="uid://wru17n5p0xfe" path="res://resources/abilities/block_ability.tres" id="5_3o7t1"]
+[ext_resource type="Resource" uid="uid://c0x7jumh14bmt" path="res://resources/abilities/regular_attack_ability.tres" id="6_dohsv"]
+[ext_resource type="Script" uid="uid://do7osdsmeas2s" path="res://scripts/resources_templates/ability_script_template.gd" id="7_ng1q7"]
+[ext_resource type="Resource" uid="uid://cu3ocbusljbjw" path="res://resources/abilities/plain_attack_ability.tres" id="7_s2bul"]
+
+[sub_resource type="GDScript" id="GDScript_tn47a"]
+script/source = "extends AbilityScript;
+
+
+static func main(source: Ability) -> int:
+	var output: int = randi_range(source.min_damage, source.max_damage);
+	BattleMenager.add_battle_log(source.ability_name + \": \" + str(output));
+	return output;
+"
+script = ExtResource("7_ng1q7")
+metadata/_custom_type_script = "uid://do7osdsmeas2s"
+
+[sub_resource type="Resource" id="Resource_ceja2"]
+script = ExtResource("4_w6hg8")
+ability_name = "Mocny atak"
+ability_cost = 3
+min_damage = 4
+max_damage = 6
+extra = Dictionary[String, Variant]({
+"": null
+})
+ability_script = SubResource("GDScript_tn47a")
+metadata/_custom_type_script = "uid://bg6p80306oe5c"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vc8af"]
+atlas = ExtResource("2_wwqor")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o5xc6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vc8af")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpr01"]
+size = Vector2(32, 32)
+
+[node name="Speakers" type="CharacterBody2D" unique_id=1930641118]
+script = ExtResource("1_vpr01")
+enemy_res_file = ExtResource("2_vpr01")
+aligment = -1
+ability_list = Array[ExtResource("4_w6hg8")]([ExtResource("5_3o7t1"), ExtResource("6_dohsv"), ExtResource("7_s2bul"), SubResource("Resource_ceja2")])
+metadata/_custom_type_script = "uid://c168hqsvuodqf"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=307867544]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_o5xc6")
+autoplay = "default"
+
+[node name="Area" parent="." unique_id=1107595560 instance=ExtResource("3_0s4qu")]
+
+[node name="Label" parent="Area" index="0" unique_id=1580928276]
+text = ">attack"
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" parent="Area" index="2" unique_id=151938082]
+shape = SubResource("RectangleShape2D_vpr01")
+debug_color = Color(0.7294407, 0, 0, 0.20784314)
+
+[node name="Timer" type="Timer" parent="." unique_id=780494121]
+wait_time = 0.67
+one_shot = true
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+
+[editable path="Area"]

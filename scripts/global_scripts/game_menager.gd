@@ -11,7 +11,7 @@ var pause_screen: CanvasLayer;
 var game_running: bool = true;
 
 var story_being_told: bool = false;
-var game_mode: modes = modes.ONE_LIFE;
+var game_mode: modes = modes.NORMAL;
 
 var available_languages: PackedStringArray = TranslationServer.get_loaded_locales();
 var lang_index: int: 

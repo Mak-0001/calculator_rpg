@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bw2jy27jk50n3"]
 
 [ext_resource type="Script" uid="uid://c3lb6tk7mw4pa" path="res://scripts/others/interact_area.gd" id="1_vk0wn"]
+[ext_resource type="FontFile" uid="uid://25j1teqwm1jy" path="res://assets/fonts/MS Sans Serif.ttf" id="2_yyb7q"]
 
 [sub_resource type="Animation" id="Animation_yyb7q"]
 length = 0.001
@@ -20,12 +21,14 @@ collision_mask = 512
 script = ExtResource("1_vk0wn")
 
 [node name="Label" type="Label" parent="." unique_id=1580928276]
-visible = false
 z_index = 2
+texture_filter = 3
 offset_left = -36.0
 offset_top = -55.0
 offset_right = 34.0
 offset_bottom = -32.0
+theme_override_fonts/font = ExtResource("2_yyb7q")
+theme_override_font_sizes/font_size = 18
 text = "INTERACT"
 horizontal_alignment = 1
 

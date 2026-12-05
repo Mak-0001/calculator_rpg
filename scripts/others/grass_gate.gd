@@ -33,7 +33,7 @@ func _on_ready() -> void:
 			tr("TO_OPEN") + \
 			": " + \
 			str(
-				GameMenager.curr_level.grass_overwhelmed - grass_to_open
+				get_tree().current_scene.grass_overwhelmed - grass_to_open
 			);
 		area.interact_label_show();
 	)

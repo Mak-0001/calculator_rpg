@@ -3,9 +3,21 @@
 [ext_resource type="Script" uid="uid://d30mfjqe7xl0p" path="res://scripts/world/room.gd" id="1_4n6ce"]
 [ext_resource type="TileSet" uid="uid://nvug8ycl5jl1" path="res://resources/tilemap_resources/tileset_v2.tres" id="2_incbe"]
 [ext_resource type="PackedScene" uid="uid://jadnhxbu1cm0" path="res://scenes/others/gate.tscn" id="3_5fawn"]
+[ext_resource type="PackedScene" uid="uid://c44lysajjksqc" path="res://scenes/enemies_scenes/speakers.tscn" id="3_5ndy4"]
 [ext_resource type="PackedScene" uid="uid://82gu5dru4bwp" path="res://scenes/world/dialog_sign.tscn" id="3_rqc3y"]
+[ext_resource type="Script" uid="uid://bg6p80306oe5c" path="res://scripts/resources_templates/ability_template.gd" id="4_6ryev"]
 [ext_resource type="Resource" uid="uid://ws8he5bl8cdm" path="res://resources/door_keys/room1_room2.tres" id="4_incbe"]
+[ext_resource type="Resource" uid="uid://wru17n5p0xfe" path="res://resources/abilities/block_ability.tres" id="5_ts30h"]
+[ext_resource type="Resource" uid="uid://c0x7jumh14bmt" path="res://resources/abilities/regular_attack_ability.tres" id="6_1bfyu"]
 [ext_resource type="Resource" uid="uid://bndww7dpmwn5g" path="res://resources/door_keys/to_boss_room.tres" id="6_17r7u"]
+
+[sub_resource type="Resource" id="Resource_orlc1"]
+resource_local_to_scene = true
+script = ExtResource("4_6ryev")
+ability_name = "Prosty atak"
+min_damage = 1
+max_damage = 4
+metadata/_custom_type_script = "uid://bg6p80306oe5c"
 
 [node name="Room2" type="Node2D" unique_id=597270959]
 script = ExtResource("1_4n6ce")
@@ -14,10 +26,21 @@ script = ExtResource("1_4n6ce")
 tile_map_data = PackedByteArray("AAD+////AQABAAQAAAD/////AQACAAQAAAAAAP//AQACAAQAAAABAP//AQADAAQAAAABAAAAAQADAAQAAAAAAAAAAQACAAQAAAD//wAAAQACAAQAAAD+/wAAAQABAAQAAAD+/wEAAQABAAUAAAD//wEAAQACAAUAAAAAAAEAAQACAAUAAAABAAEAAQADAAUAAAABAP7/AQADAAMAAAAAAP7/AQACAAMAAAD///7/AQACAAMAAAD+//7/AQABAAMAAAD9/wIAAQAAAAMAAAD8/wEAAQAAAAMAAAACAAEAAQAAAAMAAAADAAAAAQAAAAMAAAACAP7/AQAAAAMAAAABAP3/AQAAAAMAAAD9////AQAAAAMAAAD+//3/AQAAAAMAAAD9//z/AQAAAAQAAAD///z/AQAAAAMAAAABAAMAAQAAAAMAAAD//wIAAQAAAAMAAAD+/wIAAQAAAAMAAAAAAAIAAQAAAAMAAAABAAIAAQAAAAMAAAAAAAMAAQAAAAMAAAAAAAQAAQAAAAMAAAAAAAUAAQAAAAMAAAD//wQAAQAAAAMAAAD//wMAAQAAAAMAAAD+/wMAAQAAAAMAAAD9/wEAAQAAAAMAAAD9/wAAAQAAAAMAAAD8////AQAAAAMAAAD7////AQAAAAMAAAD7/wAAAQAAAAMAAAD8/wAAAQAAAAMAAAD8//7/AQAAAAMAAAD9//7/AQAAAAMAAAD9//3/AQAAAAMAAAD///3/AQAAAAMAAAAAAP3/AQAAAAMAAAABAPz/AQAAAAMAAAAAAPz/AQAAAAMAAAD///v/AQAAAAMAAAD+//v/AQAAAAMAAAD+//z/AQAAAAMAAAACAP3/AQAAAAMAAAADAP3/AQAAAAMAAAADAP7/AQAAAAMAAAACAP//AQAAAAMAAAACAAAAAQAAAAMAAAADAAEAAQAAAAMAAAADAP//AQAAAAMAAAACAAIAAQAAAAMAAAACAAMAAQAAAAMAAAADAAMAAQAAAAMAAAADAAIAAQAAAAMAAAABAAQAAQAAAAQAAAACAAQAAQAAAAQAAAAEAAMAAQAAAAQAAAAEAAIAAQAAAAQAAAAEAAEAAQAAAAQAAAAEAAAAAQAAAAMAAAAEAP//AQAAAAMAAAAEAP7/AQAAAAMAAAABAAUAAQAAAAQAAAADAAQAAQAAAAQAAAAEAAQAAQAAAAQAAAAFAAEAAQAAAAQAAAAFAAAAAQAAAAQAAAAFAP//AQAAAAQAAAAFAP7/AQAAAAQAAAAFAP3/AQAAAAQAAAAEAP3/AQAAAAQAAAAEAPz/AQAAAAQAAAADAPz/AQAAAAQAAAACAPz/AQAAAAQAAAACAPv/AQAAAAQAAAABAPv/AQAAAAQAAAAAAPr/AQAAAAQAAAAAAPv/AQAAAAQAAAD///r/AQAAAAQAAAD+//r/AQAAAAQAAAD9//r/AQAAAAQAAAD8//r/AQAAAAQAAAD8//v/AQAAAAQAAAD9//v/AQAAAAQAAAD8//z/AQAAAAQAAAD8//3/AQAAAAQAAAD7//3/AQAAAAQAAAD7//z/AQAAAAQAAAD7//7/AQAAAAQAAAD6//7/AQAAAAQAAAD6////AQAAAAQAAAD6/wAAAQAAAAQAAAD6/wEAAQAAAAQAAAD7/wEAAQAAAAQAAAD7/wIAAQAAAAQAAAD8/wIAAQAAAAQAAAD8/wMAAQAAAAQAAAD9/wMAAQAAAAQAAAD7/wMAAQAAAAQAAAD8/wQAAQAAAAQAAAD9/wQAAQAAAAQAAAD9/wUAAQAAAAQAAAD8/wUAAQAAAAQAAAD+/wUAAQAAAAQAAAD+/wQAAQAAAAQAAAD//wUAAQAAAAQAAAD//wYAAQAAAAQAAAD+/wYAAQAAAAQAAAD//wcAAQAAAAQAAAAAAAcAAQAAAAQAAAAAAAYAAQAAAAQAAAABAAYAAQAAAAQAAAD8//n/AQAEAAUAAAD9//n/AQAFAAUAAAD+//n/AQAEAAUAAAD///n/AQAEAAUAAAAAAPn/AQAFAAUAAAABAPn/AQAGAAQAAAACAPn/AQAGAAQAAAABAPr/AQAGAAUAAAACAPr/AQAGAAUAAAADAPr/AQAGAAQAAAADAPv/AQAGAAUAAAAEAPr/AQAHAAQAAAAEAPv/AQAHAAUAAAD7//r/AQAHAAQAAAD7//v/AQAHAAUAAAD6//z/AQAHAAQAAAD6//3/AQAHAAUAAAAFAPz/AQAEAAUAAAA=")
 tile_set = ExtResource("2_incbe")
 
+[node name="Speakers" parent="." unique_id=1930641118 instance=ExtResource("3_5ndy4")]
+position = Vector2(-61, 103)
+ability_list = Array[ExtResource("4_6ryev")]([ExtResource("5_ts30h"), ExtResource("6_1bfyu"), SubResource("Resource_orlc1"), SubResource("Resource_orlc1")])
+
+[node name="Speakers2" parent="." unique_id=1013049176 instance=ExtResource("3_5ndy4")]
+position = Vector2(92, 84)
+ability_list = Array[ExtResource("4_6ryev")]([ExtResource("5_ts30h"), ExtResource("6_1bfyu"), SubResource("Resource_orlc1"), SubResource("Resource_orlc1")])
+
+[node name="Sprite2D" parent="Speakers2" index="0" unique_id=307867544]
+flip_h = true
+
 [node name="Sprite2D2" parent="." unique_id=2042996783 instance=ExtResource("3_rqc3y")]
 position = Vector2(-30, 144)
-dialog = Array[String](["NO_BACK_SIGN"])
-exhausted_text = "NO_BACK_SIGN"
+dialog = Array[String](["NO_BACK_SIGN_1", "NO_BACK_SIGN_2"])
+exhausted_text = "NO_BACK_SIGN_2"
 
 [node name="gates" type="Node" parent="." unique_id=1958457345]
 
@@ -32,6 +55,8 @@ ask_player = true
 
 [connection signal="ready" from="." to="." method="_on_ready"]
 
+[editable path="Speakers2"]
+[editable path="Speakers2/Area"]
 [editable path="gates/Gate"]
 [editable path="gates/Gate/Area"]
 [editable path="gates/Gate2"]

@@ -34,4 +34,5 @@ func interact_label_show():
 
 
 func _on_ready() -> void:
+	label.hide();
 	set_process(false);

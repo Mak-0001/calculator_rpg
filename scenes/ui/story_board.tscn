@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c6xnrnlfdbwl0"]
 
 [ext_resource type="Script" uid="uid://cpfoxtlpre566" path="res://scripts/ui/story_board.gd" id="1_krho4"]
+[ext_resource type="FontFile" uid="uid://25j1teqwm1jy" path="res://assets/fonts/MS Sans Serif.ttf" id="2_jjcse"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
 bg_color = Color(0, 0, 0, 1)
@@ -33,7 +34,9 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 1, 0, 1)
-text = "Cokooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+theme_override_fonts/font = ExtResource("2_jjcse")
+theme_override_font_sizes/font_size = 24
+text = "Cokooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
 vertical_alignment = 1
 
 [connection signal="ready" from="." to="." method="_on_ready"]

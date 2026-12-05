@@ -36,3 +36,9 @@ INTERACT,>użyj,>interact
 ATTACK,>walcz,>attack
 TO_OPEN,Do otwarcia:,To open:
 -Dialog
+NO_BACK_SIGN_1,Ostrożnie!,Be careful!
+NO_BACK_SIGN_2,Nie będzie powrotu!,There'll be no way back!
+-Developers
+MAK,Mak.01 - główny programista,Mak.01 - lead programmer
+CZIMS,Czims - główny grafik,Czims - lead graphic
+MICHAL,Michail Dutkiew - dyrektor kreatywny\nmłodszy programista,Michail Dutkiew - creative director\njunior programmer

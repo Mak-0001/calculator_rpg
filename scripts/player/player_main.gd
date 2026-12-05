@@ -19,6 +19,8 @@ func _on_ready() -> void:
 	SignalBus.room_changed.connect(enter_room);
 	SignalBus.battle_to_start.connect(battle_ready);
 	SignalBus.battle_to_end.connect(battle_over);
+	actions_per_turn = 3;
+	max_actions = 4;
 
 func _on_tree_exited() -> void:
 	GameMenager.playerNode = null;
