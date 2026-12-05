@@ -96,4 +96,7 @@ func actions_changed():
 #region health
 func die() -> void:
 	SignalBus.battle_to_end.emit();
-	current_health = max_health;
+	if(GameMenager.game_mode == GameMenager.modes.ONE_LIFE):
+		GameMenager.show_story(2);
+	else:
+		current_health = max_health;

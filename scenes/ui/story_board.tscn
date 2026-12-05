@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c6xnrnlfdbwl0"]
+
+[ext_resource type="Script" uid="uid://cpfoxtlpre566" path="res://scripts/ui/story_board.gd" id="1_krho4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_g4v7s"]
+Panel/styles/panel = SubResource("StyleBoxFlat_yf5fn")
+
+[node name="Panel" type="Panel" unique_id=1337468404]
+process_mode = 3
+z_index = 10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_g4v7s")
+script = ExtResource("1_krho4")
+
+[node name="narrator_label" type="Label" parent="." unique_id=1820765015]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+text = "Cokooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+vertical_alignment = 1
+
+[connection signal="ready" from="." to="." method="_on_ready"]

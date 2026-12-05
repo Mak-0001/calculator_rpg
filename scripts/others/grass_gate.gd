@@ -27,7 +27,7 @@ func _on_ready() -> void:
 			or GameMenager.grass_gates.get(gate_unique_name, false));
 	);
 	area.player_entered.connect(func():
-		if(GameMenager.curr_level.grass_overwhelmed - grass_to_open <= 0 or opened):
+		if(get_tree().current_scene.grass_overwhelmed - grass_to_open <= 0 or opened):
 			return;
 		area.label.text = \
 			tr("TO_OPEN") + \
@@ -42,7 +42,7 @@ func gatekeeper(isOpen: bool):
 	grass.visible = !isOpen;
 	gate.set_deferred("disabled", isOpen);
 	opened = isOpen;
-	GameMenager.curr_level.grass_gates[gate_unique_name] = isOpen;
+	get_tree().current_scene.grass_gates[gate_unique_name] = isOpen;
 
 func update_tile_size():
 	if !is_instance_valid(grass):

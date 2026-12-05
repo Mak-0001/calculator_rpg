@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DoorKeysTemplate" format=3 uid="uid://bndww7dpmwn5g"]
+
+[ext_resource type="Script" uid="uid://dc4xv1agq2mk4" path="res://scripts/resources_templates/door_keys_template.gd" id="1_fwqmw"]
+
+[resource]
+script = ExtResource("1_fwqmw")
+level1 = "uid://bn56e7u1anjpn"
+gate1 = "Gate"
+metadata/_custom_type_script = "uid://dc4xv1agq2mk4"

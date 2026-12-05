@@ -14,7 +14,6 @@ var grass_overwhelmed: int = 0:
 var grass_gates: Dictionary[String, bool];
 
 func _on_ready() -> void:
-	GameMenager.curr_level = self;
 	self.add_child(pause_screen.instantiate());
 	self.add_child(player_to_add.instantiate());
 	for child in self.get_children():

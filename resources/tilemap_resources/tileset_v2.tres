@@ -400,7 +400,6 @@ texture_region_size = Vector2i(32, 32)
 0:5/0 = 0
 0:5/0/terrain_set = 0
 0:5/0/terrain = 4
-0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 0:5/0/terrains_peering_bit/right_side = 4
 0:5/0/terrains_peering_bit/bottom_right_corner = 4
 0:5/0/terrains_peering_bit/bottom_side = 4

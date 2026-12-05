@@ -25,7 +25,7 @@ layout_mode = 0
 offset_left = 483.0
 offset_top = 213.0
 offset_right = 668.0
-offset_bottom = 430.0
+offset_bottom = 437.0
 theme_override_styles/panel = ExtResource("2_wrw5x")
 
 [node name="Panel" type="Panel" parent="ColorRect/Panel" unique_id=1870777953]
@@ -35,22 +35,19 @@ offset_right = 185.0
 offset_bottom = 1.0
 theme_override_styles/panel = ExtResource("3_oc7jr")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=1991735466]
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/Panel" unique_id=1991735466]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 13
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -27.0
-offset_top = -21.5
-offset_right = 27.0
-offset_bottom = 21.5
+anchor_bottom = 1.0
+offset_left = -72.5
+offset_right = 72.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 8
 
-[node name="resume" type="Button" parent="ColorRect/VBoxContainer" unique_id=1244929894]
+[node name="resume" type="Button" parent="ColorRect/Panel/VBoxContainer" unique_id=1244929894]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_xceqw")
@@ -58,19 +55,19 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = ExtResource("5_lyq4t")
 text = "RESUME_GAME"
 
-[node name="main_menu" type="Button" parent="ColorRect/VBoxContainer" unique_id=672479]
+[node name="main_menu" type="Button" parent="ColorRect/Panel/VBoxContainer" unique_id=672479]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/normal = ExtResource("5_lyq4t")
 text = "MAIN_MENU_BTN"
 
-[node name="languages" type="OptionButton" parent="ColorRect/VBoxContainer" unique_id=943129149]
+[node name="languages" type="OptionButton" parent="ColorRect/Panel/VBoxContainer" unique_id=943129149]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_xceqw")
 theme_override_styles/normal = ExtResource("5_lyq4t")
 
-[node name="settings" type="Button" parent="ColorRect/VBoxContainer" unique_id=547330881]
+[node name="settings" type="Button" parent="ColorRect/Panel/VBoxContainer" unique_id=547330881]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_xceqw")
@@ -78,12 +75,17 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = ExtResource("5_lyq4t")
 text = "OPEN_SETTINGS"
 
-[node name="quit" type="Button" parent="ColorRect/VBoxContainer" unique_id=2005694908]
+[node name="quit" type="Button" parent="ColorRect/Panel/VBoxContainer" unique_id=2005694908]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_xceqw")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = ExtResource("5_lyq4t")
 text = "QUIT_GAME"
+
+[node name="one_life" type="CheckBox" parent="ColorRect/Panel/VBoxContainer" unique_id=597276000]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ONE_LIFE"
 
 [connection signal="ready" from="." to="." method="_on_ready"]

@@ -1,17 +1,28 @@
 ,Polski,English
+-Menu
 GAME_TITLE,Kalkulator RPG,Calculator RPG
 QUIT_GAME,Wyjdź,Quit
 PLAY_BTN,Graj,Play
 MAIN_MENU_BTN,Główne menu,Main menu
 RESUME_GAME,Wznów,Resume
 OPEN_SETTINGS,Ustawienia,Settings
+ONE_LIFE,1 życie,1 life
+-Walka
 SKIP_TURN,Pomiń,Skip
 RUN_AWAY,Ucieczka,Run away
 BATTLE_STARTED,WALKA ROZPOCZĘTA,BATTLE STARTED
 END_OF_ROUND,KONIEC RUNDY,END OF ROUND
+-Story
 STORY_1,Jesteś na ścieżce w systemie","\nna końcu tej ścieżki jest folder.,You're on the path in system.\nAnd at the end of that path is folder.
 STORY_2,W plikach w tym folderze jest wirus.,And in the files of that folder is a virus.
 STORY_3,Jesteś tu by go zniszczyć.\n\nJeśli tego nie zrobisz"," nastapi koniec komputera.,You are here to slay it.\n\nIf you don't"," it will be the end of the computer.
+DEAD_CALC_TELL_NO_TALES_1,Niestety"," zawiodłeś"," a trawa tobą zawładnęła,Unluckily"," you failed and Grass took control over you
+HIDE_HOME_1,Kiedy skryłeś się w swoim folderze"," Grass.exe rozszerzał korupcję.,While you hide in your folder"," Grass.exe continue to corrupt.
+HIDE_HOME_2,Wrócisz...,You'll come back...
+HIDE_HOME_3,...prawda?,...right?
+THE_END_1,test,test
+THE_END_2,Ciężki Grzyb Studio,Ciężki Grzyb Studio\n(Heavy Mushroom Studio)
+-Matematyka Klaudiusz
 MATH_BOOST,Kalkulacja,Math boost
 MATH_TITLE,Rozwiąż zadanie!,Solve it!
 MATH_HINT,Odpowiedz szybko - dostaniesz większy bonus!,Answer fast for a bigger bonus!
@@ -20,6 +31,8 @@ MATH_WRONG,Źle! Próbuj dalej,Wrong! Try again
 MATH_FAIL,Nie zdążyłeś - brak bonusu,Too slow - no bonus
 MATH_BOOST_ON,Obrażenia x{mult} na {rounds} rundy,Damage x{mult} for {rounds} rounds
 MATH_BOOST_END,Bonus do obrażeń minął,Damage bonus ended
+-Interakcje
 INTERACT,>użyj,>interact
 ATTACK,>walcz,>attack
 TO_OPEN,Do otwarcia:,To open:
+-Dialog

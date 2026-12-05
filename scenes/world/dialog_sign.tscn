@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://82gu5dru4bwp"]
+
+[ext_resource type="Texture2D" uid="uid://dagu0iurn263w" path="res://assets/sprites/extra_sign.png" id="1_smin1"]
+[ext_resource type="Script" uid="uid://bwgjdbavbneoe" path="res://scripts/others/dialog_sign.gd" id="2_g8028"]
+[ext_resource type="PackedScene" uid="uid://bw2jy27jk50n3" path="res://scenes/others/interact_area.tscn" id="3_a18wl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ld7m6"]
+size = Vector2(32, 19)
+
+[node name="Sprite2D2" type="Sprite2D" unique_id=2042996783 node_paths=PackedStringArray("interact_area")]
+texture = ExtResource("1_smin1")
+script = ExtResource("2_g8028")
+interact_area = NodePath("Area")
+
+[node name="Area" parent="." unique_id=1107595560 instance=ExtResource("3_a18wl")]
+
+[node name="Label" parent="Area" index="0" unique_id=1580928276]
+offset_left = -35.0
+offset_top = -38.0
+offset_right = 35.0
+offset_bottom = -15.0
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+
+[node name="CollisionShape2D" parent="Area" index="2" unique_id=151938082]
+position = Vector2(-1, -0.5)
+shape = SubResource("RectangleShape2D_ld7m6")
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+
+[editable path="Area"]

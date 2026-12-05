@@ -3,14 +3,9 @@
 [ext_resource type="Script" uid="uid://2w6pkc1g76eb" path="res://scripts/ui/main_menu.gd" id="1_sl1te"]
 [ext_resource type="FontFile" uid="uid://25j1teqwm1jy" path="res://assets/fonts/MS Sans Serif.ttf" id="2_1g8jr"]
 [ext_resource type="Theme" uid="uid://pvdmpqjdnrfe" path="res://resources/ui/pause_menu_btn.tres" id="2_fe2o3"]
+[ext_resource type="PackedScene" uid="uid://c6xnrnlfdbwl0" path="res://scenes/ui/story_board.tscn" id="2_uhagc"]
 [ext_resource type="StyleBox" uid="uid://c6bsaa1lumeu" path="res://assets/styles/new_style_box_flat4.tres" id="2_x2yvf"]
 [ext_resource type="StyleBox" uid="uid://d2oejvhcs8sru" path="res://assets/styles/new_style_box_flat3.tres" id="5_uhagc"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
-bg_color = Color(0, 0, 0, 1)
-
-[sub_resource type="Theme" id="Theme_g4v7s"]
-Panel/styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wb0q5"]
 content_margin_left = 4.0
@@ -76,31 +71,8 @@ corner_detail = 5
 process_mode = 3
 script = ExtResource("1_sl1te")
 
-[node name="Panel" type="Panel" parent="." unique_id=554058309]
+[node name="Panel" parent="." unique_id=1337468404 instance=ExtResource("2_uhagc")]
 visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_g4v7s")
-
-[node name="narrator_label" type="Label" parent="Panel" unique_id=1710535211]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0, 1, 0, 1)
-text = "Cokooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
-vertical_alignment = 1
 
 [node name="Panel2" type="Panel" parent="." unique_id=1382288849]
 light_mask = 2

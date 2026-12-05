@@ -36,7 +36,7 @@ func my_turn() -> Callable:
 
 func die():
 	SignalBus.battle_to_end.emit();
-	GameMenager.curr_level.grass_overwhelmed -= grass_val;
+	get_tree().current_scene.grass_overwhelmed -= grass_val;
 	BattleMenager.add_battle_log(enemy_res_file.enemy_name + " died");
 	queue_free();
 
