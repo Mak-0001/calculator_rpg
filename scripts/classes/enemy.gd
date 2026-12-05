@@ -47,8 +47,11 @@ func connect_interaction(area: InteractArea):
 		ALIGMENT.NEUTRAL:
 			area.player_entered.connect(area.interact_label_show);
 			area.interact_now.connect(start_battle);
-		ALIGMENT.AGGRESIVE, ALIGMENT.TOTAL_AGGRESSIVE:
+		ALIGMENT.AGGRESIVE:
 			area.player_interact.connect(start_battle);
+		ALIGMENT.TOTAL_AGGRESSIVE:
+			area.player_interact.connect(start_battle);
+			BattleMenager.escapeAllowed = false;
 
 
 func _on_ready() -> void:

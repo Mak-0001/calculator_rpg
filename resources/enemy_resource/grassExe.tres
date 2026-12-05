@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyFileResource" format=3 uid="uid://cnydwo2k8qu3s"]
+
+[ext_resource type="Script" uid="uid://dtsw0yp6uycmi" path="res://scripts/resources_templates/enemy_resource_template.gd" id="1_seur2"]
+[ext_resource type="Texture2D" uid="uid://wqi6n3lk1i4e" path="res://assets/sprites/grassekse.png" id="1_td1un"]
+
+[resource]
+script = ExtResource("1_seur2")
+enemy_name = "Grass.exe"
+enemy_title = "Touch grass!"
+max_health = 50
+max_action = 8
+actions_per_turn = 8
+grass_value = 1000
+battle_image = ExtResource("1_td1un")
+metadata/_custom_type_script = "uid://dtsw0yp6uycmi"

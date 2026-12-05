@@ -36,6 +36,7 @@ var turn_index: int:
 enum BATTLE_STATE {LOADING = 0, IN_PROGRESS = 1, OFF = -1};
 var state_of_battle: BATTLE_STATE;
 
+var escapeAllowed: bool = true;
 
 func _on_ready() -> void:
 	SignalBus.battle_to_start.connect(start_battle);
@@ -44,6 +45,7 @@ func _on_ready() -> void:
 		nodes_in_battle.clear();
 		turn_of = WHOSE_TURN.NONE;
 		state_of_battle = BATTLE_STATE.OFF;
+		escapeAllowed = true;
 		set_process(false);
 	);
 	SignalBus.end_my_turn.connect(func(): 

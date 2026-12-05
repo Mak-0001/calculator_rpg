@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dnlgcif8jwb5r" path="res://scripts/others/grass_gate.gd" id="1_856mm"]
 [ext_resource type="PackedScene" uid="uid://bw2jy27jk50n3" path="res://scenes/others/interact_area.tscn" id="2_421ed"]
-[ext_resource type="Texture2D" uid="uid://bgv0nuobsqv3o" path="res://assets/sprites/calc1.png" id="2_jshsj"]
+[ext_resource type="Texture2D" uid="uid://yojthx8y8l5n" path="res://assets/sprites/blokada.png" id="2_jshsj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 resource_local_to_scene = true
 size = Vector2(32, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jshsj"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5avb0"]
 resource_local_to_scene = true
 size = Vector2(64, 64)
 
@@ -18,7 +18,6 @@ script = ExtResource("1_856mm")
 gate_unique_name = ""
 
 [node name="grass" type="TextureRect" parent="." unique_id=638188774]
-modulate = Color(0, 1, 0, 1)
 texture_repeat = 2
 anchors_preset = 8
 anchor_left = 0.5
@@ -43,7 +42,7 @@ unique_name_in_owner = true
 visible = false
 
 [node name="CollisionShape2D" parent="Area" index="2" unique_id=151938082]
-shape = SubResource("RectangleShape2D_jshsj")
+shape = SubResource("RectangleShape2D_5avb0")
 debug_color = Color(0, 1, 0, 0.53333336)
 
 [connection signal="ready" from="." to="." method="_on_ready"]

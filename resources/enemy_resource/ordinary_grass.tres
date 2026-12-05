@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyFileResource" format=3 uid="uid://i55p8lp2xtx6"]
 
-[ext_resource type="Texture2D" uid="uid://trfjvsv101ib" path="res://icon.svg" id="1_p5mj6"]
+[ext_resource type="Texture2D" uid="uid://y2kle1jdcniy" path="res://assets/sprites/trawatrawa.png" id="1_p5mj6"]
 [ext_resource type="Script" uid="uid://dtsw0yp6uycmi" path="res://scripts/resources_templates/enemy_resource_template.gd" id="2_mtb4b"]
 
 [resource]

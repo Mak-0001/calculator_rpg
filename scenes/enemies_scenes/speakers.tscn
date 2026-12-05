@@ -44,7 +44,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vc8af")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"default",
 "speed": 2.0
 }]
@@ -62,7 +62,6 @@ metadata/_custom_type_script = "uid://c168hqsvuodqf"
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=307867544]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_o5xc6")
-autoplay = "default"
 
 [node name="Area" parent="." unique_id=1107595560 instance=ExtResource("3_0s4qu")]
 

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b1xkqrvcwxecj"]
+
+[ext_resource type="Script" uid="uid://y6nbsk8esdix" path="res://scripts/enemies_script/grass_exe.gd" id="1_3ko7v"]
+[ext_resource type="Texture2D" uid="uid://wqi6n3lk1i4e" path="res://assets/sprites/grassekse.png" id="2_3ko7v"]
+[ext_resource type="Resource" uid="uid://cnydwo2k8qu3s" path="res://resources/enemy_resource/grassExe.tres" id="2_3mov0"]
+[ext_resource type="PackedScene" uid="uid://bw2jy27jk50n3" path="res://scenes/others/interact_area.tscn" id="3_hlc4l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3mov0"]
+atlas = ExtResource("2_3ko7v")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1hyhc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3mov0")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vm3ta"]
+size = Vector2(114, 113)
+
+[node name="GrassExe" type="CharacterBody2D" unique_id=282543753]
+script = ExtResource("1_3ko7v")
+enemy_res_file = ExtResource("2_3mov0")
+aligment = -2
+metadata/_custom_type_script = "uid://c168hqsvuodqf"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1295971860]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_1hyhc")
+
+[node name="Area" parent="." unique_id=1107595560 instance=ExtResource("3_hlc4l")]
+
+[node name="Label" parent="Area" index="0" unique_id=1580928276]
+text = ">attack"
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" parent="Area" index="2" unique_id=151938082]
+position = Vector2(8, 7.5)
+shape = SubResource("RectangleShape2D_vm3ta")
+debug_color = Color(0.7294407, 0, 0, 0.20784314)
+
+[node name="Timer" type="Timer" parent="." unique_id=1521989929]
+wait_time = 0.67
+one_shot = true
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+
+[editable path="Area"]
