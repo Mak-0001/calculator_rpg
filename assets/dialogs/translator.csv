@@ -7,8 +7,19 @@ MAIN_MENU_BTN,Główne menu,Main menu
 RESUME_GAME,Wznów,Resume
 OPEN_SETTINGS,Ustawienia,Settings
 ONE_LIFE,1 życie,1 life
+-Levels
+main_menu,Menu główne,Main menu
+lobby,folder domowy,home folder
+room1,Lvl One,Lvl One
+room2,Lvl Two,Lvl Two
+boss_room,fo?d&r do*c#|o1^,d#$t(nat*o^ fo|de@
+polygon,???,???
 -Walka
 SKIP_TURN,Pomiń,Skip
+PLAIN_ATTACK,Prosty atak,Plain attack
+REGULAR_ATTACK,Zwykły atak,Regular attack
+STRONG_ATTACK,Silny atak,Strong attack
+BLOCK,Blok,Block
 RUN_AWAY,Ucieczka,Run away
 BATTLE_STARTED,WALKA ROZPOCZĘTA,BATTLE STARTED
 END_OF_ROUND,KONIEC RUNDY,END OF ROUND
@@ -20,8 +31,11 @@ DEAD_CALC_TELL_NO_TALES_1,Niestety"," zawiodłeś"," a trawa tobą zawładnęła
 HIDE_HOME_1,Kiedy skryłeś się w swoim folderze"," Grass.exe rozszerzał korupcję.,While you hide in your folder"," Grass.exe continue to corrupt.
 HIDE_HOME_2,Wrócisz...,You'll come back...
 HIDE_HOME_3,...prawda?,...right?
-THE_END_1,test,test
-THE_END_2,Ciężki Grzyb Studio,Ciężki Grzyb Studio\n(Heavy Mushroom Studio)
+THE_END_1,Udało się"," pokonałeś Grass.exe\nNasz dzielny kalkulatorze,You did it"," you defeated Grass.exe\nOur mighty Calculator
+THE_END_2,Jesteś prawdziwym Bohaterem,You are truly Hero
+THE_END_3,\n,\n
+THE_END_4,Dziękujemy za wspólną przygodę,Thank you for our shared adventure
+THE_END_5,Ciężki Grzyb Studio,Ciężki Grzyb Studio\n(Heavy Mushroom Studio)
 -Matematyka Klaudiusz
 MATH_BOOST,Kalkulacja,Math boost
 MATH_TITLE,Rozwiąż zadanie!,Solve it!

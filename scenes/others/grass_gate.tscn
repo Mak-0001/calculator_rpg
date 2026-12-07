@@ -8,7 +8,7 @@
 resource_local_to_scene = true
 size = Vector2(32, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5avb0"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jshsj"]
 resource_local_to_scene = true
 size = Vector2(64, 64)
 
@@ -34,15 +34,13 @@ texture = ExtResource("2_jshsj")
 stretch_mode = 1
 
 [node name="gate" type="CollisionShape2D" parent="." unique_id=1767252792]
-visible = false
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Area" parent="." unique_id=1107595560 instance=ExtResource("2_421ed")]
 unique_name_in_owner = true
-visible = false
 
 [node name="CollisionShape2D" parent="Area" index="2" unique_id=151938082]
-shape = SubResource("RectangleShape2D_5avb0")
+shape = SubResource("RectangleShape2D_jshsj")
 debug_color = Color(0, 1, 0, 0.53333336)
 
 [connection signal="ready" from="." to="." method="_on_ready"]

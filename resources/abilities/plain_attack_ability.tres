@@ -5,7 +5,7 @@
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_td2gp")
-ability_name = "Prosty atak"
+ability_name = "PLAIN_ATTACK"
 min_damage = 1
 max_damage = 4
 metadata/_custom_type_script = "uid://bg6p80306oe5c"

@@ -89,7 +89,7 @@ func my_turn():
 	pass
 
 func empty_turn():
-	BattleMenager.add_battle_log(self.name + ": empty turn")
+	BattleMenager.add_battle_log(self.name + ": " + tr("SKIP_TURN"))
 	#action_count = 0;
 	#SignalBus.end_my_turn.emit();
 	return -10;

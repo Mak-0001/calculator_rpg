@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_abil")
-ability_name = "Blok"
+ability_name = "BLOCK"
 extra = Dictionary[String, Variant]({
 "block_amount": 3
 })

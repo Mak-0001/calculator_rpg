@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://badxoxq6mdagg" path="res://resources/abilities/run_away_ability.tres" id="3_oe6oa"]
 [ext_resource type="Resource" uid="uid://cu3ocbusljbjw" path="res://resources/abilities/plain_attack_ability.tres" id="4_o2egm"]
 [ext_resource type="Resource" uid="uid://c0x7jumh14bmt" path="res://resources/abilities/regular_attack_ability.tres" id="5_o2egm"]
-[ext_resource type="Resource" path="res://resources/abilities/strong_attack_ability.tres" id="6_strong"]
+[ext_resource type="Resource" uid="uid://greaa1feunqs" path="res://resources/abilities/strong_attack_ability.tres" id="6_strong"]
 [ext_resource type="Resource" uid="uid://wru17n5p0xfe" path="res://resources/abilities/block_ability.tres" id="7_block"]
 [ext_resource type="Resource" uid="uid://bbypbxp67u8ly" path="res://resources/abilities/math_boost_ability.tres" id="8_math"]
 

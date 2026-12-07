@@ -1,7 +1,5 @@
 extends CanvasLayer
 
-signal carry_on;
-
 @onready var buttonStart: Button = $Panel2/VBoxContainer/btnStart
 @onready var btn_quit: Button = $Panel2/VBoxContainer/btnQuit
 @onready var panel: StoryBoard = $Panel

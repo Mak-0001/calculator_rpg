@@ -42,13 +42,14 @@ func end_game():
 	handle_pause(false);
 	MapMenager.go_to_level("res://scenes/ui/main_menu.tscn","");
 
-func show_story(story_type: story_types):
+func show_story(story_num: int):
+	var story_type: story_types = story_num as story_types;
 	story_being_told = true;
 	get_tree().paused = true;
 	var story: Array[String];
 	match story_type:
 		story_types.THE_END:
-			story = ["THE_END_1","THE_END_2"];
+			story = ["THE_END_1","THE_END_2","THE_END_3","THE_END_4","THE_END_5"];
 		story_types.HIDE_HOME:
 			story = ["HIDE_HOME_1","HIDE_HOME_2","HIDE_HOME_3"];
 		story_types.DEAD_CALC_TELL_NO_TALES:

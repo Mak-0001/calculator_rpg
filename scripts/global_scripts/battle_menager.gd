@@ -106,6 +106,8 @@ func _process(_delta: float) -> void:
 func start_battle(_enemy: Enemy):
 	nodes_in_battle.append(GameMenager.playerNode);
 	nodes_in_battle.append(_enemy);
+	if(_enemy.aligment == Enemy.ALIGMENT.TOTAL_AGGRESSIVE):
+		escapeAllowed = false;
 	for i in nodes_in_battle:
 		i.action_count = 0;
 		i.clear_boost();
@@ -144,6 +146,6 @@ func deal_damage_to(target_index: int, damage: int) -> void:
 	var target: Entity = nodes_in_battle[target_index];
 	target.take_damage(damage);
 
-func add_battle_log(text: String):
+func add_battle_log(ab_name: String, text: String=""):
 	if(arena_node):
-		arena_node.add_log(text);
+		arena_node.add_log(tr(ab_name) + text);

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://y6nbsk8esdix" path="res://scripts/enemies_script/grass_exe.gd" id="1_3ko7v"]
 [ext_resource type="Texture2D" uid="uid://wqi6n3lk1i4e" path="res://assets/sprites/grassekse.png" id="2_3ko7v"]
 [ext_resource type="Resource" uid="uid://cnydwo2k8qu3s" path="res://resources/enemy_resource/grassExe.tres" id="2_3mov0"]
+[ext_resource type="Script" uid="uid://bg6p80306oe5c" path="res://scripts/resources_templates/ability_template.gd" id="3_1hyhc"]
 [ext_resource type="PackedScene" uid="uid://bw2jy27jk50n3" path="res://scenes/others/interact_area.tscn" id="3_hlc4l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3mov0"]
@@ -27,6 +28,7 @@ size = Vector2(114, 113)
 script = ExtResource("1_3ko7v")
 enemy_res_file = ExtResource("2_3mov0")
 aligment = -2
+ability_list = Array[ExtResource("3_1hyhc")]([null])
 metadata/_custom_type_script = "uid://c168hqsvuodqf"
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1295971860]

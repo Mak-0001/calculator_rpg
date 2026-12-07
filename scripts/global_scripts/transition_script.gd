@@ -20,7 +20,7 @@ func fade_out(fog_color: Color = Color(0,0,0)):
 	animation_player.play("fade_out");
 
 func show_folder(_dir_name: String):
-	self.dir_name.text = _dir_name;
+	self.dir_name.text = tr(_dir_name);
 	self.dir_name.visible = true;
 	await get_tree().create_timer(2).timeout;
 	self.dir_name.visible = false;

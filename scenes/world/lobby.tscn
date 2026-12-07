@@ -60,7 +60,7 @@ metadata/_custom_type_script = "uid://bg6p80306oe5c"
 script = ExtResource("1_mn8lo")
 
 [node name="GrassGate" parent="." unique_id=1270481191 instance=ExtResource("2_prsq3")]
-position = Vector2(112, -66)
+position = Vector2(112, -64)
 gate_unique_name = "lobby"
 grass_to_open = 25
 height = 2

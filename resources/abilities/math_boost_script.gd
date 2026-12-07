@@ -26,13 +26,13 @@ static func main(source: Ability) -> int:
 		return ability_type.SPECIAL;
 
 	if(not result.get("success", false)):
-		BattleMenager.add_battle_log(TranslationServer.translate("MATH_FAIL"));
+		BattleMenager.add_battle_log("MATH_FAIL");
 		return ability_type.SPECIAL;
 
 	var elapsed: float = result.get("elapsed", time_limit);
 	var mult: float = fast_mult if elapsed <= fast_time else normal_mult;
 	user.apply_damage_boost(mult, rounds);
-	BattleMenager.add_battle_log(
+	BattleMenager.add_battle_log("",
 		TranslationServer.translate("MATH_BOOST_ON").format({"mult": str(mult), "rounds": rounds})
 	);
 	return ability_type.SPECIAL;

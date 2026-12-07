@@ -100,8 +100,8 @@ func add_log(text: String):
 
 func update_btns():
 	var temp_btns: Array[Node] = player_options.get_children() ;
-	if(!BattleMenager.escapeAllowed):
-		(temp_btns[0] as Button).set_deferred("disabled", true);
-		temp_btns = temp_btns.slice(1, -1);
 	for i in range(len(temp_btns)):
+		if(i == 0 and !BattleMenager.escapeAllowed):
+			(temp_btns[0] as Button).set_deferred("disabled", true);
+			continue
 		temp_btns[i].set_deferred("disabled",btn_costs[i] > GameMenager.playerNode.action_count);
