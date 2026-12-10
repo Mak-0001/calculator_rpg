@@ -5,15 +5,15 @@
 [ext_resource type="PackedScene" uid="uid://cpqlgy8erwinu" path="res://scenes/others/grass_gate.tscn" id="3_wufgv"]
 [ext_resource type="TileSet" uid="uid://nvug8ycl5jl1" path="res://resources/tilemap_resources/tileset_v2.tres" id="4_d4k5w"]
 [ext_resource type="PackedScene" uid="uid://b1xkqrvcwxecj" path="res://scenes/enemies_scenes/grassExe.tscn" id="4_khrls"]
-[ext_resource type="Texture2D" uid="uid://trfjvsv101ib" path="res://icon.svg" id="5_6esso"]
 [ext_resource type="Script" uid="uid://bg6p80306oe5c" path="res://scripts/resources_templates/ability_template.gd" id="5_gugwx"]
 [ext_resource type="Script" uid="uid://0lolph27ucnj" path="res://scripts/others/the_end.gd" id="6_khrls"]
 [ext_resource type="PackedScene" uid="uid://bw2jy27jk50n3" path="res://scenes/others/interact_area.tscn" id="7_ak8l7"]
 [ext_resource type="Resource" uid="uid://c0x7jumh14bmt" path="res://resources/abilities/regular_attack_ability.tres" id="7_cshkw"]
 [ext_resource type="Resource" uid="uid://greaa1feunqs" path="res://resources/abilities/strong_attack_ability.tres" id="8_wv3ox"]
 [ext_resource type="Resource" uid="uid://wru17n5p0xfe" path="res://resources/abilities/block_ability.tres" id="9_nb0dn"]
+[ext_resource type="Texture2D" uid="uid://c0h3tftmd6vvp" path="res://assets/sprites/portal.png" id="10_kdu3q"]
 
-[sub_resource type="Resource" id="Resource_kdu3q"]
+[sub_resource type="Resource" id="Resource_gugwx"]
 resource_local_to_scene = true
 script = ExtResource("5_gugwx")
 ability_name = "PLAIN_ATTACK"
@@ -21,8 +21,9 @@ min_damage = 1
 max_damage = 4
 metadata/_custom_type_script = "uid://bg6p80306oe5c"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(128, 130)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1bfyu"]
+radius = 30.0
+height = 92.0
 
 [node name="BossRoom" type="Node2D" unique_id=864011181]
 z_index = 1
@@ -47,7 +48,7 @@ tile_set = ExtResource("4_d4k5w")
 
 [node name="GrassExe" parent="." unique_id=282543753 instance=ExtResource("4_khrls")]
 position = Vector2(-107, 2)
-ability_list = Array[ExtResource("5_gugwx")]([SubResource("Resource_kdu3q"), ExtResource("7_cshkw"), ExtResource("8_wv3ox"), ExtResource("9_nb0dn"), ExtResource("7_cshkw"), ExtResource("7_cshkw"), null])
+ability_list = Array[ExtResource("5_gugwx")]([SubResource("Resource_gugwx"), ExtResource("7_cshkw"), ExtResource("8_wv3ox"), ExtResource("9_nb0dn"), ExtResource("7_cshkw"), ExtResource("7_cshkw"), null])
 
 [node name="gates" type="Node" parent="." unique_id=450395250]
 
@@ -65,14 +66,14 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1270981097]
 position = Vector2(-376, 8)
-texture = ExtResource("5_6esso")
+texture = ExtResource("10_kdu3q")
 script = ExtResource("6_khrls")
 
 [node name="Area" parent="Sprite2D" unique_id=1107595560 instance=ExtResource("7_ak8l7")]
 
 [node name="CollisionShape2D" parent="Sprite2D/Area" index="2" unique_id=151938082]
 position = Vector2(1, -1)
-shape = SubResource("RectangleShape2D_g4v7s")
+shape = SubResource("CapsuleShape2D_1bfyu")
 debug_color = Color(0, 0.5372549, 0.7607843, 0.3137255)
 
 [connection signal="ready" from="." to="." method="_on_ready"]

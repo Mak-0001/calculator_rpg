@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dsicro41qsiqc" path="res://scripts/world/arena.gd" id="1_ldtp4"]
 [ext_resource type="Script" uid="uid://cem73yjqklbfe" path="res://scripts/others/button_to_lobby.gd" id="1_pbd5s"]
+[ext_resource type="Theme" uid="uid://drleok31j3s5b" path="res://resources/ui/btn_battle.tres" id="2_tjriy"]
 [ext_resource type="FontFile" uid="uid://25j1teqwm1jy" path="res://assets/fonts/MS Sans Serif.ttf" id="3_43dur"]
 [ext_resource type="Theme" uid="uid://dalo64xy34rwu" path="res://resources/ui/action_label.tres" id="3_cquxp"]
 [ext_resource type="Theme" uid="uid://bgu0q1gbaxja2" path="res://resources/ui/life_label.tres" id="3_uv0gy"]
@@ -86,6 +87,7 @@ z_index = 1
 layout_mode = 1
 offset_right = 64.0
 offset_bottom = 64.0
+theme = ExtResource("2_tjriy")
 text = "X"
 script = ExtResource("1_pbd5s")
 

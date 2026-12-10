@@ -11,7 +11,15 @@
 [ext_resource type="Resource" uid="uid://c0x7jumh14bmt" path="res://resources/abilities/regular_attack_ability.tres" id="6_1bfyu"]
 [ext_resource type="Resource" uid="uid://bndww7dpmwn5g" path="res://resources/door_keys/to_boss_room.tres" id="6_17r7u"]
 
-[sub_resource type="Resource" id="Resource_orlc1"]
+[sub_resource type="Resource" id="Resource_5ndy4"]
+resource_local_to_scene = true
+script = ExtResource("4_6ryev")
+ability_name = "Prosty atak"
+min_damage = 1
+max_damage = 4
+metadata/_custom_type_script = "uid://bg6p80306oe5c"
+
+[sub_resource type="Resource" id="Resource_6ryev"]
 resource_local_to_scene = true
 script = ExtResource("4_6ryev")
 ability_name = "Prosty atak"
@@ -28,11 +36,11 @@ tile_set = ExtResource("2_incbe")
 
 [node name="Speakers" parent="." unique_id=1930641118 instance=ExtResource("3_5ndy4")]
 position = Vector2(-61, 103)
-ability_list = Array[ExtResource("4_6ryev")]([ExtResource("5_ts30h"), ExtResource("6_1bfyu"), SubResource("Resource_orlc1"), SubResource("Resource_orlc1")])
+ability_list = Array[ExtResource("4_6ryev")]([ExtResource("5_ts30h"), ExtResource("6_1bfyu"), SubResource("Resource_5ndy4"), SubResource("Resource_5ndy4")])
 
 [node name="Speakers2" parent="." unique_id=1013049176 instance=ExtResource("3_5ndy4")]
 position = Vector2(92, 84)
-ability_list = Array[ExtResource("4_6ryev")]([ExtResource("5_ts30h"), ExtResource("6_1bfyu"), SubResource("Resource_orlc1"), SubResource("Resource_orlc1")])
+ability_list = Array[ExtResource("4_6ryev")]([ExtResource("5_ts30h"), ExtResource("6_1bfyu"), SubResource("Resource_6ryev"), SubResource("Resource_6ryev")])
 
 [node name="Sprite2D" parent="Speakers2" index="0" unique_id=307867544]
 flip_h = true

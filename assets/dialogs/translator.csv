@@ -33,7 +33,7 @@ HIDE_HOME_2,Wrócisz...,You'll come back...
 HIDE_HOME_3,...prawda?,...right?
 THE_END_1,Udało się"," pokonałeś Grass.exe\nNasz dzielny kalkulatorze,You did it"," you defeated Grass.exe\nOur mighty Calculator
 THE_END_2,Jesteś prawdziwym Bohaterem,You are truly Hero
-THE_END_3,\n,\n
+THE_END_3,
 THE_END_4,Dziękujemy za wspólną przygodę,Thank you for our shared adventure
 THE_END_5,Ciężki Grzyb Studio,Ciężki Grzyb Studio\n(Heavy Mushroom Studio)
 -Matematyka Klaudiusz
@@ -55,4 +55,4 @@ NO_BACK_SIGN_2,Nie będzie powrotu!,There'll be no way back!
 -Developers
 MAK,Mak.01 - główny programista,Mak.01 - lead programmer
 CZIMS,Czims - główny grafik,Czims - lead graphic
-MICHAL,Michail Dutkiew - dyrektor kreatywny\nmłodszy programista,Michail Dutkiew - creative director\njunior programmer
+MICHAL,Michaił Dutkiew - dyrektor kreatywny\nmłodszy programista,Michaił Dutkiew - creative director\njunior programmer

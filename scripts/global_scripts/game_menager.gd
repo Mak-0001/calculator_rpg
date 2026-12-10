@@ -49,7 +49,7 @@ func show_story(story_num: int):
 	var story: Array[String];
 	match story_type:
 		story_types.THE_END:
-			story = ["THE_END_1","THE_END_2","THE_END_3","THE_END_4","THE_END_5"];
+			story = ["THE_END_1","THE_END_2","","THE_END_4","THE_END_5"];
 		story_types.HIDE_HOME:
 			story = ["HIDE_HOME_1","HIDE_HOME_2","HIDE_HOME_3"];
 		story_types.DEAD_CALC_TELL_NO_TALES:

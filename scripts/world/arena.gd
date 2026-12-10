@@ -73,6 +73,8 @@ func render_battle_profile(i: int):
 				BattleMenager.handle_single_turn(volunteers[0].empty_turn, 0)
 		);
 		btn_costs.append(0);
+		for btn in player_options.get_children():
+			(btn as Button).theme = preload("res://resources/ui/btn_battle.tres");
 
 func update_banner() -> void:
 	var container: Control;

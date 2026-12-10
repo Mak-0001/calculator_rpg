@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://drleok31j3s5b"]
+
+[ext_resource type="StyleBox" uid="uid://d2oejvhcs8sru" path="res://assets/styles/new_style_box_flat3.tres" id="1_ls10b"]
+
+[resource]
+Button/styles/normal = ExtResource("1_ls10b")

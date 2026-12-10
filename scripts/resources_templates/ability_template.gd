@@ -10,7 +10,9 @@ class_name Ability;
 @export var ability_script: Script;
 
 func ability_main() -> int:
+	@warning_ignore_start("redundant_await")
 	if(ability_script):
 		return await ability_script.main(self);
 	else:
 		return await AbilityScript.main(self);
+	@warning_ignore_restore("redundant_await")

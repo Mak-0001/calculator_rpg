@@ -32,6 +32,8 @@ func _process(_delta: float) -> void:
 func interact_label_show():
 	label.show();
 
+func interact_label_hide():
+	label.hide();
 
 func _on_ready() -> void:
 	label.hide();

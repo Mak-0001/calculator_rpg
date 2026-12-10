@@ -16,9 +16,13 @@ func _on_ready() -> void:
 	if(!interact_area):
 		return;
 	interact_area.interact_now.connect(func():
-		interact_area.label.text = tr(exhausted_text) if exhausted else tr(dialog[counter]);
-		counter = min(counter + 1, dialog.size() - 1);
-		interact_area.interact_label_show();
+		if(!exhausted and counter == dialog.size()):
+			dialog_exhausted();
+			return
+		else:
+			interact_area.label.text = tr(exhausted_text) if exhausted else tr(dialog[counter]);
+			counter = min(counter + 1, dialog.size());
+			interact_area.interact_label_show();
 		);
 	interact_area.player_entered.connect(func(): 
 		interact_area.label.text = tr("INTERACT");
@@ -28,3 +32,7 @@ func _on_ready() -> void:
 		if(counter == dialog.size() - 1):
 			exhausted = true;
 		)
+
+func dialog_exhausted():
+	exhausted = true;
+	interact_area.interact_label_hide();
